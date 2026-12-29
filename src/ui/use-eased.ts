@@ -1,7 +1,7 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
 import { useEffect, useRef, useState } from 'react';
-import { smoothStep } from '../curl/trace';
+import { smoothStep } from '../curl/math';
 
 const DURATION_MS = 450;
 

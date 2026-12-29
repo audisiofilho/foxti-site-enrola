@@ -1,8 +1,9 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import { shapeAt } from './shapes';
-import { createHairs, paintStrand } from './strand-painter';
-import { traceCurl } from './trace';
+import { createHairs } from './lock-fibers';
+import { paintLock } from './lock-painter';
+import { lockShapeAt } from './lock-shapes';
+import { clamp } from './math';
 
 export interface StrandPose {
   /** Posição na escala de curvatura, de 0 (2A) a 8 (4C). Aceita meio-termo. */
@@ -14,16 +15,21 @@ export interface StrandPose {
 /** Altura da mecha nas unidades do desenho, com folga para a volta mais alta. */
 const DRAWING_HEIGHT = 176;
 /** A raiz fica fora da tela, para a mecha parecer vir de alguém. */
-const ROOT_OUTSIDE = 30;
-const TIP_LENGTH = 110;
-/** A ponta sempre termina descendo pela frente, em gancho. As voltas novas entram pela raiz. */
-const TIP_TURN = Math.PI * 0.72;
+const ROOT_OUTSIDE = 120;
 const LARGEST_PIXEL_RATIO = 2;
 const LONGEST_FRAME_S = 1 / 30;
 const FIRST_POSE: StrandPose = { position: 0, reach: 0 };
 
-const THIN_LOCK = createHairs(13);
-const THICK_LOCK = createHairs(17);
+/** Mecha grande e mecha crespa pedem mais fios para continuar cheias. */
+const BIG_LOCK_SCALE = 1.15;
+const BIG_LOCK_HAIRS = 46;
+const SMALL_LOCK_HAIRS = 32;
+const EXTRA_ON_COILY = 0.5;
+const ALL_HAIRS = createHairs(BIG_LOCK_HAIRS * (1 + EXTRA_ON_COILY));
+/** Em movimento, metade dos fios basta. Se o aparelho não acompanha, menos ainda. */
+const MOST_WHILE_MOVING = 0.5;
+const FEWEST_WHILE_MOVING = 0.17;
+const SLOW_FRAME_S = 0.026;
 
 /** Uma mola: puxa o valor até o alvo, passa um pouco e assenta, como cacho quando a gente solta. */
 class Spring {
@@ -65,6 +71,7 @@ export class StrandAnimation {
   readonly #reach = new Spring(FIRST_POSE.reach, 60, 14);
   readonly #sizeObserver: ResizeObserver;
   #frame = 0;
+  #movingShare = MOST_WHILE_MOVING;
   #lastFrameAt = 0;
 
   constructor(canvas: HTMLCanvasElement, { isStill }: { isStill: boolean }) {
@@ -97,7 +104,10 @@ export class StrandAnimation {
   }
 
   readonly #step = (time: number) => {
-    const seconds = Math.min(Math.max(0, (time - this.#lastFrameAt) / 1000), LONGEST_FRAME_S);
+    const elapsed = Math.max(0, (time - this.#lastFrameAt) / 1000);
+    const seconds = Math.min(elapsed, LONGEST_FRAME_S);
+    const change = elapsed > SLOW_FRAME_S ? 0.8 : 1.04;
+    this.#movingShare = clamp(this.#movingShare * change, FEWEST_WHILE_MOVING, MOST_WHILE_MOVING);
     this.#lastFrameAt = time;
     for (const spring of [this.#position, this.#reach]) spring.advance(seconds);
 
@@ -106,8 +116,8 @@ export class StrandAnimation {
       this.#position.jump();
       this.#reach.jump();
     }
-    this.#paint();
     this.#frame = isResting ? 0 : requestAnimationFrame(this.#step);
+    this.#paint();
   };
 
   #fitToScreen(): void {
@@ -134,18 +144,20 @@ export class StrandAnimation {
     context.clearRect(0, 0, width, height);
     if (this.#reach.value <= 0.001 || scale === 0) return;
 
-    const shape = shapeAt(this.#position.value);
-    const points = traceCurl(shape, {
+    const shape = lockShapeAt(this.#position.value);
+    context.translate(-ROOT_OUTSIDE * scale, height / 2);
+    paintLock(context, {
+      shape,
       length,
       scale,
-      closeOver: TIP_LENGTH * scale,
-      endTurn: TIP_TURN,
+      hairs: ALL_HAIRS.slice(0, this.#countHairs(scale, shape.disorder)),
     });
-    context.translate(-ROOT_OUTSIDE * scale, height / 2);
-    paintStrand(context, points, shape, {
-      scale,
-      hairs: scale > 1.3 ? THICK_LOCK : THIN_LOCK,
-      ground: getComputedStyle(this.#canvas).backgroundColor,
-    });
+  }
+
+  #countHairs(scale: number, disorder: number): number {
+    const base = scale > BIG_LOCK_SCALE ? BIG_LOCK_HAIRS : SMALL_LOCK_HAIRS;
+    const full = base * (1 + EXTRA_ON_COILY * clamp(disorder / 2, 0, 1));
+    const isMoving = this.#frame !== 0;
+    return Math.round(isMoving ? full * this.#movingShare : full);
   }
 }

@@ -1,7 +1,5 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import type { CurlPoint } from './trace';
-
 export interface Point {
   x: number;
   y: number;
@@ -58,7 +56,7 @@ function distanceBetween(a: Point, b: Point): number {
 }
 
 /** Deita um cacho reto em cima do caminho. `mirror` -1 enrola para o outro lado. */
-export function bend(points: readonly CurlPoint[], guide: Guide, mirror: 1 | -1 = 1): Point[] {
+export function bend(points: readonly Point[], guide: Guide, mirror: 1 | -1 = 1): Point[] {
   return points.map(({ x, y }) => {
     const place = guide.at(x);
     const across = y * mirror;

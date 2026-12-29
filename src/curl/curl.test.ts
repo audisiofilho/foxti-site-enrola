@@ -4,17 +4,18 @@ import { describe, expect, it } from 'vitest';
 import { HAIR_TYPES, familyOf, type HairType } from '../domain/hair';
 import { curlLine } from './curl-path';
 import { shapeAt, shapeOf } from './shapes';
-import { traceCurl, type CurlPoint } from './trace';
+import type { Point } from './guide';
+import { traceCurl } from './trace';
 
 const LENGTH = 900;
 const strandOf = (type: HairType) => traceCurl(shapeOf(type), { length: LENGTH });
 
 /** O fio volta para trás no eixo? Só o laço e o S bem fechado fazem isso. */
-const goesBackwards = (points: CurlPoint[]) =>
+const goesBackwards = (points: Point[]) =>
   points.some((point, index) => point.x < (points[index - 1]?.x ?? point.x));
 
-const crossesItself = (points: CurlPoint[]) => {
-  const cross = (a: CurlPoint, b: CurlPoint, c: CurlPoint) =>
+const crossesItself = (points: Point[]) => {
+  const cross = (a: Point, b: Point, c: Point) =>
     (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
   return points.some((a, i) => {
     const b = points[i + 1];
@@ -35,17 +36,18 @@ describe('desenho da mecha', () => {
     expect(goesBackwards(strandOf('2A'))).toBe(false);
   });
 
-  it('dá a todos os tipos altura parecida na tela', () => {
+  it('dá a todos os tipos a mesma altura no desenho pequeno', () => {
     const heights = HAIR_TYPES.map((type) => {
-      const ys = strandOf(type).map(({ y }) => y);
+      const line = curlLine(type, { length: 300, height: 10, strokeWidth: 2 });
+      const ys = [...line.matchAll(/ (-?[\d.]+)/g)].map(([, y]) => Number(y));
       return Math.max(...ys) - Math.min(...ys);
     });
-    expect(Math.min(...heights) / Math.max(...heights)).toBeGreaterThan(0.5);
+    expect(Math.min(...heights) / Math.max(...heights)).toBeGreaterThan(0.85);
   });
 
   it('fecha mais voltas no mesmo comprimento conforme a escala avança', () => {
-    const turns = HAIR_TYPES.map((type) => strandOf(type).at(-1)?.turn ?? 0);
-    expect(turns).toEqual(turns.toSorted((a, b) => a - b));
+    const pitches = HAIR_TYPES.map((type) => shapeOf(type).pitch);
+    expect(pitches).toEqual(pitches.toSorted((a, b) => b - a));
   });
 
   it('passa por cada tipo sem salto ao arrastar de ponta a ponta', () => {
@@ -58,11 +60,13 @@ describe('desenho da mecha', () => {
     expect(shapeAt(99)).toEqual(shapeOf('4C'));
   });
 
-  it('sai reto da palavra e afina na ponta', () => {
-    const points = traceCurl(shapeOf('3B'), { length: LENGTH, openOver: 200, closeOver: 150 });
-    expect(points[0]).toMatchObject({ x: 0, fullness: 1 });
-    expect(Math.abs(points[0]?.y ?? 9)).toBeLessThan(0.001);
-    expect(points.at(-1)?.fullness).toBeLessThan(0.01);
+  it('sai reto da palavra e volta a ser linha reta quando pedem', () => {
+    const points = traceCurl(shapeOf('3B'), {
+      ...{ length: LENGTH, openOver: 200, closeOver: 150, tipRadius: 0 },
+    });
+    expect(points[0]).toEqual({ x: 0, y: -0 });
+    expect(Math.abs(points.at(-1)?.y ?? 99)).toBeLessThan(0.1);
+    expect(Math.max(...points.map(({ y }) => Math.abs(y)))).toBeGreaterThan(40);
   });
 
   it('não borra no tamanho pequeno: a volta nunca fica mais fina que o traço', () => {

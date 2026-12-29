@@ -199,14 +199,12 @@ function paintLock(
     ...shape,
     radius: LOCK_CURL * (shape.fold > 0.5 ? 0.62 : 1),
     pitch: Math.max((shape.pitch * LOCK_CURL) / shape.radius, LOCK_WIDTH * 1.7),
-    drift: 0,
   };
   const path = new Path2D();
   const curl = traceCurl(small, {
     length: guide.length,
     openOver: guide.length * 0.3,
     closeOver: guide.length * 0.2,
-    endTurn: Math.PI * 0.4,
   });
   // As mechas de um lado da cabeça espelham as do outro.
   for (const { x, y } of bend(curl, guide, side < 0 ? -1 : 1)) path.lineTo(x, y);

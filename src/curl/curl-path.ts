@@ -2,7 +2,8 @@
 
 import type { HairType } from '../domain/hair';
 import { shapeAt, shapeOf, type CurlShape } from './shapes';
-import { traceCurl, type CurlPoint, type TraceOptions } from './trace';
+import type { Point } from './guide';
+import { traceCurl, type TraceOptions } from './trace';
 
 export interface LineOptions extends Pick<
   TraceOptions,
@@ -28,7 +29,7 @@ export function scaleLine(options: LineOptions, positionAt: (progress: number) =
   );
 }
 
-export function toPath(points: readonly CurlPoint[]): string {
+export function toPath(points: readonly Point[]): string {
   return points
     .map(({ x, y }, index) => `${index === 0 ? 'M' : 'L'}${round(x)} ${round(y)}`)
     .join('');
@@ -40,7 +41,6 @@ function miniature(shape: CurlShape, { height, strokeWidth }: LineOptions): Curl
     ...shape,
     radius: height,
     pitch: Math.max(shape.pitch * scale, strokeWidth * TIGHTEST_PITCH_IN_STROKES),
-    drift: 0,
   };
 }
 

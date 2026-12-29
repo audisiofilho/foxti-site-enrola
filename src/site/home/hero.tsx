@@ -21,9 +21,9 @@ const SHOWCASE_SERVICES = ['corte'];
 
 /** Até onde a mecha vai na tela em cada comprimento. No muito longo, ela sai pela borda. */
 const REACH_BY_LENGTH: Readonly<Record<HairLength, number>> = {
-  short: 0.45,
-  medium: 0.66,
-  long: 0.88,
+  short: 0.5,
+  medium: 0.72,
+  long: 0.92,
   extraLong: 1.2,
 };
 
@@ -55,12 +55,14 @@ export function Hero({ ctaRef }: { ctaRef: Ref<HTMLAnchorElement> }) {
         />
       </div>
       <div className={styles.panel}>
-        <div className={styles.controls} id="cabelo">
-          <p className={styles.type}>
+        <div className={styles.type} id="cabelo">
+          <p>
             <strong>{hair.type}</strong> {FAMILY_NAMES[familyOf(hair.type)]},{' '}
             {TYPE_DESCRIPTIONS[hair.type]}
           </p>
           <TypeScale type={hair.type} onChange={chooseType} drag={drag} />
+        </div>
+        <div className={styles.length}>
           <LengthChoice
             length={hair.length}
             onChange={(length) => chooseHair({ ...hair, length })}

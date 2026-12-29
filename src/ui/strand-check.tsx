@@ -27,7 +27,6 @@ export function StrandCheck({ type, className }: { type: HairType; className?: s
       ...shape,
       radius: CURL_RADIUS,
       pitch: Math.max((shape.pitch * CURL_RADIUS) / shape.radius, STROKE * 2.6),
-      drift: 0,
     },
     { length: guide.length, openOver: guide.length * 0.75, closeOver: 30 },
   );
