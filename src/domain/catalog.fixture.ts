@@ -52,6 +52,7 @@ export const aProfessional = (changes: Partial<Professional> = {}): Professional
   id: 'ana',
   name: 'Ana',
   about: '',
+  hair: { type: '3A', length: 'long' },
   serviceIds: ['cut', 'mask'],
   week: EVERY_DAY,
   isActive: true,

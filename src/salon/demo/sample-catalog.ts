@@ -171,6 +171,7 @@ const professionals: Professional[] = [
     id: 'luzia',
     name: 'Luzia',
     about: 'Abriu o salão. Corta a seco e cuida da cor.',
+    hair: { type: '3A', length: 'long' },
     serviceIds: ['corte', 'finalizacao', 'transicao', 'raiz', 'luzes', 'franja'],
     week: {
       monday: null,
@@ -185,7 +186,8 @@ const professionals: Professional[] = [
   {
     id: 'dandara',
     name: 'Dandara',
-    about: 'Trança, penteado e corte. Quem tem crespo costuma pedir por ela.',
+    about: 'Trança, penteado e corte. Conhece crespo por dentro e por fora.',
+    hair: { type: '4C', length: 'long' },
     serviceIds: ['corte', 'finalizacao', 'hidratacao', 'transicao', 'tranca', 'penteado'],
     week: {
       monday: dandaraDay,
@@ -200,7 +202,8 @@ const professionals: Professional[] = [
   {
     id: 'iara',
     name: 'Iara',
-    about: 'Tratamento e cor. Atende até as 20h, para quem sai tarde do trabalho.',
+    about: 'Tratamento e cor. Fica até mais tarde, para quem sai do trabalho.',
+    hair: { type: '2B', length: 'long' },
     serviceIds: ['finalizacao', 'hidratacao', 'reconstrucao', 'raiz', 'luzes', 'penteado'],
     week: {
       monday: iaraDay,
@@ -216,6 +219,7 @@ const professionals: Professional[] = [
     id: 'caique',
     name: 'Caíque',
     about: 'Corte, franja e transição. Explica como cuidar em casa.',
+    hair: { type: '3C', length: 'short' },
     serviceIds: ['corte', 'finalizacao', 'hidratacao', 'reconstrucao', 'transicao', 'franja'],
     week: {
       monday: caiqueDay,

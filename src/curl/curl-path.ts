@@ -2,15 +2,15 @@
 
 import type { HairType } from '../domain/hair';
 import { shapeAt, shapeOf, type CurlShape } from './shapes';
-import { traceCurl, type CurlPoint } from './trace';
+import { traceCurl, type CurlPoint, type TraceOptions } from './trace';
 
-export interface LineOptions {
-  length: number;
+export interface LineOptions extends Pick<
+  TraceOptions,
+  'length' | 'openOver' | 'closeOver' | 'tipRadius'
+> {
   /** Altura da volta, do eixo até a ponta. */
   height: number;
   strokeWidth: number;
-  openOver?: number;
-  closeOver?: number;
 }
 
 /** Folga mínima entre uma volta e outra, em larguras de traço, para o desenho pequeno não borrar. */

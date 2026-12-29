@@ -26,13 +26,15 @@ export interface TraceOptions {
   openOver?: number;
   /** Trecho final em que a volta fecha e a mecha afina. */
   closeOver?: number;
+  /** Quanto do raio sobra no fim: um gancho por padrão, 0 para voltar a ser linha reta. */
+  tipRadius?: number;
   /** Ângulo da volta em que o fio termina. Sem isso, ele começa no alto da volta. */
   endTurn?: number;
 }
 
 const FULL_TURN = Math.PI * 2;
-/** Raio que sobra na ponta. Um fio nunca termina reto. */
-const TIP_RADIUS = 0.42;
+/** Um fio solto nunca termina reto. */
+const HOOKED_TIP = 0.42;
 /** Fio de cabelo não é mola de aço: o raio varia um pouco ao longo dele. */
 const NATURAL_VARIATION = [
   { amount: 0.07, wave: 173, offset: 1.3 },
@@ -48,8 +50,16 @@ const SMOOTH_STEP = 7;
  */
 export function traceCurl(
   shape: CurlShape | ((progress: number) => CurlShape),
-  { length, scale = 1, openOver = 0, closeOver = 0, endTurn }: TraceOptions,
+  options: TraceOptions,
 ): CurlPoint[] {
+  const {
+    length,
+    scale = 1,
+    openOver = 0,
+    closeOver = 0,
+    tipRadius = HOOKED_TIP,
+    endTurn,
+  } = options;
   const shapeAlong = typeof shape === 'function' ? shape : () => shape;
   const points: CurlPoint[] = [];
   const pitchAtRoot = shapeAlong(0).pitch * scale;
@@ -58,7 +68,7 @@ export function traceCurl(
 
   while (distance < length) {
     const current = shapeAlong(distance / length);
-    points.push(locate(current, turn, distance, { length, scale, openOver, closeOver }));
+    points.push(locate(current, turn, distance, { length, scale, openOver, closeOver, tipRadius }));
     const steps = stepsPerTurn(current, scale);
     turn += FULL_TURN / steps;
     distance += (current.pitch * scale) / steps;
@@ -70,12 +80,12 @@ function locate(
   shape: CurlShape,
   turn: number,
   distance: number,
-  { length, scale, openOver, closeOver }: Required<Omit<TraceOptions, 'endTurn'>>,
+  { length, scale, openOver, closeOver, tipRadius }: Required<Omit<TraceOptions, 'endTurn'>>,
 ): CurlPoint {
   const opening = openOver > 0 ? smoothStep(distance / openOver) : 1;
   const fullness = closeOver > 0 ? smoothStep((length - distance) / closeOver) : 1;
   const radius =
-    shape.radius * scale * opening * mix(TIP_RADIUS, 1, fullness) * variationAt(distance / scale);
+    shape.radius * scale * opening * mix(tipRadius, 1, fullness) * variationAt(distance / scale);
 
   const along = radius * (shape.lean * Math.sin(turn) + shape.meander * Math.sin(2 * turn));
   const across = -radius * foldedCosine(turn, shape.fold);

@@ -1,0 +1,115 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.section {
+  overflow: clip;
+  background: var(--color-mango);
+  padding-top: var(--space-8);
+}
+
+.intro,
+.team {
+  width: 100%;
+  max-width: var(--content);
+  margin-inline: auto;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-3);
+  padding-inline: var(--gutter);
+}
+
+.intro h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.intro p {
+  max-width: 40ch;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+/* Um pouco mais largo que as colunas de texto: a folga dos ombros fica para fora delas. */
+.portrait {
+  width: calc(min(100%, var(--content)) * 1.044);
+  margin: var(--space-6) 0 0 50%;
+  translate: -50% 0;
+}
+
+.team {
+  display: grid;
+  max-width: none;
+  padding-inline: var(--gutter);
+  background: var(--color-indigo);
+  color: var(--color-plaster);
+}
+
+.team li {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: var(--space-5);
+}
+
+.team li + li {
+  border-top: var(--line) solid rgb(255 255 255 / 0.25);
+}
+
+.team h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.hair {
+  color: var(--color-mango);
+  font-weight: 600;
+}
+
+.days {
+  color: var(--color-wall);
+}
+
+.team a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 700;
+}
+
+.team a:focus-visible {
+  outline-color: var(--color-mango);
+}
+
+@media (min-width: 60rem) {
+  .section {
+    display: grid;
+  }
+
+  .intro {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .team {
+    grid-template-columns: repeat(var(--people), 1fr);
+    padding-inline: max(0px, (100% - var(--content)) / 2);
+  }
+
+  .team li {
+    align-content: start;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 0.375rem;
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .team li + li {
+    border-top: 0;
+    border-left: var(--line) solid rgb(255 255 255 / 0.25);
+  }
+}

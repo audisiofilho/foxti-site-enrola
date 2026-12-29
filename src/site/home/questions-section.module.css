@@ -1,0 +1,71 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.section {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: var(--space-9) var(--gutter);
+}
+
+.section h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.list {
+  border-top: var(--line) solid var(--color-indigo);
+}
+
+.list details {
+  border-bottom: var(--line) solid var(--color-line);
+}
+
+.list summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 4rem;
+  padding-block: var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+}
+
+.list summary::-webkit-details-marker {
+  display: none;
+}
+
+.list summary::after {
+  content: '';
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.25rem;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+  translate: 0 -25%;
+  transition: rotate var(--quick);
+}
+
+.list details[open] summary::after {
+  rotate: 225deg;
+  translate: 0 25%;
+}
+
+.list p {
+  max-width: 62ch;
+  padding-bottom: var(--space-5);
+}
+
+@media (min-width: 60rem) {
+  .section {
+    grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+}

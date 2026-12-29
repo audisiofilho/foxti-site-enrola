@@ -1,5 +1,6 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
+import type { Ref } from 'react';
 import { findProfessional, findServices } from '../../domain/catalog';
 import { familyOf, type HairLength, type HairType } from '../../domain/hair';
 import { quoteServices } from '../../domain/quote';
@@ -26,7 +27,7 @@ const REACH_BY_LENGTH: Readonly<Record<HairLength, number>> = {
 };
 
 /** A primeira tela: o cacho é o controle, e o controle responde com tempo, preço e horário. */
-export function Hero() {
+export function Hero({ ctaRef }: { ctaRef: Ref<HTMLAnchorElement> }) {
   const catalog = useCatalog();
   const { hair, chooseHair } = useHairChoice();
   const chooseType = (type: HairType) => chooseHair({ ...hair, type });
@@ -69,6 +70,7 @@ export function Hero() {
             </span>
           </output>
           <ButtonLink
+            ref={ctaRef}
             href={`/marcar?servicos=${SHOWCASE_SERVICES.join(',')}`}
             className={styles.cta}
           >

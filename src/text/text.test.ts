@@ -1,7 +1,15 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
 import { describe, expect, it } from 'vitest';
-import { formatDay, formatDuration, formatShortDay, formatSpan, formatTime } from './when';
+import { EVERY_DAY } from '../domain/catalog.fixture';
+import {
+  describeWeek,
+  formatDay,
+  formatDuration,
+  formatShortDay,
+  formatSpan,
+  formatTime,
+} from './when';
 import { countOf, describeHair, formatCode, formatPhone, formatPrice, joinWords } from './words';
 
 describe('datas e horas como a gente fala', () => {
@@ -22,6 +30,16 @@ describe('datas e horas como a gente fala', () => {
     expect(formatDay('2027-01-01')).toBe('sexta, 1º de janeiro');
     expect(formatShortDay('2027-01-02')).toBe('sáb, 02/01');
     expect(formatSpan({ startsAt: 540, endsAt: 1080 })).toBe('das 9h às 18h');
+  });
+});
+
+describe('dias de trabalho', () => {
+  it('junta dias seguidos e separa a folga do meio', () => {
+    expect(describeWeek(EVERY_DAY)).toBe('segunda a sábado');
+    expect(describeWeek({ ...EVERY_DAY, thursday: null })).toBe('segunda a quarta, sexta e sábado');
+    expect(describeWeek({ ...EVERY_DAY, tuesday: null, saturday: null })).toBe(
+      'segunda e quarta a sexta',
+    );
   });
 });
 

@@ -1,0 +1,112 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.street {
+  display: grid;
+  margin-top: var(--space-6);
+
+  /* Calçada: a quina clara e o piso, na altura em que a casa termina. */
+  --sidewalk: calc(min(100vw, 42rem) * 0.0594);
+
+  background: linear-gradient(
+    transparent calc(100% - var(--sidewalk)),
+    #b9a68d 0 calc(100% - var(--sidewalk) + 0.5rem),
+    #d9c9b4 0
+  );
+}
+
+.wire {
+  overflow: visible;
+}
+
+.wire path {
+  fill: none;
+  stroke: var(--color-hair);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.house {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+}
+
+.wall {
+  fill: var(--color-wall);
+}
+
+.trim {
+  fill: none;
+  stroke: var(--color-plaster);
+  stroke-width: 9;
+}
+
+.frieze {
+  stroke: var(--color-plaster);
+  stroke-width: 6;
+}
+
+.base {
+  fill: var(--color-wall-deep);
+}
+
+.sign {
+  fill: none;
+  stroke: var(--color-indigo);
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ornament {
+  fill: var(--color-mango);
+  stroke: var(--color-plaster);
+  stroke-width: 4;
+}
+
+.trimBlock {
+  fill: var(--color-plaster);
+}
+
+.wood {
+  fill: var(--color-indigo);
+}
+
+.slats {
+  fill: none;
+  stroke: #3d52a0;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.inside {
+  fill: #ffe3a0;
+}
+
+.lamp {
+  stroke: var(--color-hair);
+  stroke-width: 2;
+}
+
+.bulb {
+  fill: var(--color-mango);
+}
+
+.mirror {
+  fill: #fff6dd;
+  stroke: var(--color-hair);
+  stroke-width: 3;
+}
+
+.chairStrings {
+  stroke: var(--color-urucum);
+  stroke-width: 4;
+}
+
+.chairFrame {
+  fill: none;
+  stroke: var(--color-plaster);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -1,7 +1,9 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
 import type { Interval } from '../domain/interval';
+import { WORKING_DAYS, type WeekSchedule, type WorkingDay } from '../domain/catalog';
 import { WEEKDAYS, weekdayOf, type LocalDate, type MinuteOfDay } from '../domain/salon-time';
+import { joinWords } from './words';
 
 const WEEKDAY_NAMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const WEEKDAY_SHORT_NAMES = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
@@ -60,4 +62,29 @@ export function dayOfMonth(date: LocalDate): number {
 
 function partsOf(date: LocalDate): { day: number; month: number } {
   return { day: Number(date.slice(8)), month: Number(date.slice(5, 7)) };
+}
+
+/** "segunda a quarta, sexta e sábado" */
+export function describeWeek(week: WeekSchedule): string {
+  const runs: WorkingDay[][] = [];
+  for (const [index, day] of WORKING_DAYS.entries()) {
+    if (!week[day]) continue;
+    const previous = WORKING_DAYS[index - 1];
+    const lastRun = runs.at(-1);
+    if (lastRun && previous && lastRun.includes(previous)) lastRun.push(day);
+    else runs.push([day]);
+  }
+  return joinWords(runs.flatMap(describeRun));
+}
+
+/** Três dias seguidos ou mais viram "de um a outro". Dois ficam pelo nome. */
+function describeRun(days: readonly WorkingDay[]): string[] {
+  const names = days.map(workingDayName);
+  const [first] = names;
+  const last = names.at(-1);
+  return names.length > 2 && first && last ? [`${first} a ${last}`] : names;
+}
+
+export function workingDayName(day: WorkingDay): string {
+  return WEEKDAY_NAMES[WEEKDAYS.indexOf(day)] ?? '';
 }
