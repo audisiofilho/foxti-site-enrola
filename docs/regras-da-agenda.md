@@ -25,6 +25,44 @@ veio.
 - "Quem estiver livre primeiro" junta todo mundo que faz os serviços escolhidos. No mesmo horário,
   fica com quem está com o dia mais folgado.
 
+## Situações do atendimento
+
+```mermaid
+stateDiagram-v2
+  [*] --> confirmado
+  confirmado --> chegou: no próprio dia
+  confirmado --> faltou: depois da hora
+  confirmado --> cancelado
+  chegou --> emAtendimento
+  chegou --> confirmado: toque errado
+  chegou --> cancelado
+  emAtendimento --> concluído
+  emAtendimento --> chegou: toque errado
+  faltou --> chegou: se o horário ainda está livre
+  concluído --> [*]
+  cancelado --> [*]
+```
+
+- Concluído e cancelado são o fim da linha.
+- Falta e cancelamento devolvem o horário para a agenda.
+- Dois atendimentos da mesma pessoa nunca se cruzam. A recepção pode dispensar o respiro, mas não essa
+  regra.
+
+## Remarcar e cancelar
+
+- A cliente mexe sozinha até o prazo do salão. Depois disso, a tela manda falar com o salão.
+- Remarcar mantém o tempo e o preço combinados e apaga a marca de lembrete, que falava do horário
+  antigo.
+
+## Lista de espera e encaixes
+
+- O espaço vago é a faixa livre inteira em volta de quem saiu, já com o respiro dos vizinhos. Dois
+  cancelamentos seguidos viram um espaço só.
+- Cabe no espaço quem pediu aquele dia e aquele período, aceita aquela pessoa e precisa de um tempo
+  que cabe ali.
+- A fila é por ordem de chegada.
+- Quem é chamada tem pelo menos uma hora para ler, responder e chegar.
+
 ## Dias fechados
 
 O salão fecha aos domingos e nos feriados. A regra calcula sozinha, sem lista para atualizar todo ano:

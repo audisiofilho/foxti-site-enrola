@@ -110,10 +110,13 @@ describe('horários oferecidos', () => {
   });
 
   it('não oferece dia que já passou nem além do limite da agenda', () => {
-    expect(startsOn('2026-12-29')).toEqual([]);
-    const rules = { ...POLICY, maxDaysAhead: 1 };
-    expect(startsOn(THURSDAY, { rules })).not.toEqual([]);
-    expect(startsOn('2027-01-02', { rules })).toEqual([]);
+    const untilTomorrow = {
+      now: { date: '2026-12-29', minute: at(10) },
+      rules: { ...POLICY, maxDaysAhead: 1 },
+    } as const;
+    expect(startsOn('2026-12-28', untilTomorrow)).toEqual([]);
+    expect(startsOn(WEDNESDAY, untilTomorrow)).not.toEqual([]);
+    expect(startsOn(THURSDAY, untilTomorrow)).toEqual([]);
   });
 
   it('não oferece nada quando o atendimento é maior que qualquer faixa do dia', () => {
