@@ -5,6 +5,7 @@ import { findProfessional, findServices } from '../../domain/catalog';
 import { familyOf, type HairLength, type HairType } from '../../domain/hair';
 import { quoteServices } from '../../domain/quote';
 import { useCatalog } from '../../react/salon-context';
+import { useFirstSlot } from '../../scheduling/use-slot-search';
 import { formatDuration, formatShortDay, formatTime } from '../../text/when';
 import { FAMILY_NAMES, TYPE_DESCRIPTIONS, formatAmount } from '../../text/words';
 import { ButtonLink } from '../../ui/button';
@@ -13,7 +14,6 @@ import { TypeScale } from '../../ui/hair-control/type-scale';
 import { useScaleDrag } from '../../ui/hair-control/use-scale-drag';
 import { Strand } from '../../ui/strand';
 import { useHairChoice } from '../hair-choice';
-import { useFirstSlot } from '../use-first-slot';
 import styles from './hero.module.css';
 
 const SHOWCASE_SERVICES = ['corte'];
@@ -35,7 +35,11 @@ export function Hero({ ctaRef }: { ctaRef: Ref<HTMLAnchorElement> }) {
 
   const services = findServices(catalog, SHOWCASE_SERVICES);
   const { minutes, priceInCents } = quoteServices(services, hair);
-  const firstSlot = useFirstSlot(SHOWCASE_SERVICES, minutes);
+  const firstSlot = useFirstSlot({
+    serviceIds: SHOWCASE_SERVICES,
+    durationMinutes: minutes,
+    professionalId: null,
+  });
 
   return (
     <section className={styles.hero} aria-labelledby="abertura">

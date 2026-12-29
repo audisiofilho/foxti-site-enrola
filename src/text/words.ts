@@ -1,6 +1,7 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
 import { familyOf, type HairLength, type HairProfile, type HairType } from '../domain/hair';
+import type { DayPeriod } from '../domain/waitlist';
 
 const NO_BREAK_SPACE = '\u00a0';
 
@@ -32,6 +33,12 @@ export const LENGTH_DESCRIPTIONS: Readonly<Record<HairLength, string>> = {
   medium: 'no ombro',
   long: 'no meio das costas',
   extraLong: 'na cintura ou mais',
+};
+
+export const PERIOD_NAMES: Readonly<Record<DayPeriod, string>> = {
+  morning: 'Manhã',
+  afternoon: 'Tarde',
+  evening: 'Noite',
 };
 
 /** "cacheado 3B, médio" */

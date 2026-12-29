@@ -94,6 +94,32 @@ export function findFirstSlot(search: SlotSearch): Slot | null {
   return null;
 }
 
+/**
+ * Enxuga a lista para caber no celular: as horas cheias e meias, mais o primeiro começo de cada
+ * brecha, que é o que não deixa buraco na agenda.
+ */
+export function mainSlots(slots: readonly Slot[]): Slot[] {
+  return slots.filter(({ startsAt }, index) => {
+    const previous = slots[index - 1];
+    const opensGap = !previous || startsAt - previous.startsAt > SLOT_MINUTES;
+    return opensGap || startsAt % 30 === 0;
+  });
+}
+
+/** Tira da conta o próprio atendimento de quem está remarcando. */
+export function withoutOwn(
+  busy: readonly BusyPeriod[],
+  own: Omit<BusyPeriod, 'kind'>,
+): BusyPeriod[] {
+  return busy.filter(
+    ({ professionalId, date, startsAt, endsAt }) =>
+      professionalId !== own.professionalId ||
+      date !== own.date ||
+      startsAt !== own.startsAt ||
+      endsAt !== own.endsAt,
+  );
+}
+
 export function isSlotFree(slot: Slot, search: SlotSearch): boolean {
   const professionals = search.professionals.filter(({ id }) => id === slot.professionalId);
   return findSlots(slot.date, { ...search, professionals }).some(

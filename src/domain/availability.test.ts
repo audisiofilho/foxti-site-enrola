@@ -7,6 +7,8 @@ import {
   findSlots,
   freeIntervals,
   isSlotFree,
+  mainSlots,
+  withoutOwn,
   type BusyPeriod,
   type SlotSearch,
 } from './availability';
@@ -153,6 +155,25 @@ describe('quem estiver livre primeiro', () => {
 
   it('avisa que não há horário quando a agenda inteira está cheia', () => {
     expect(findFirstSlot(search({ professionals: [] }))).toBeNull();
+  });
+});
+
+describe('lista enxuta para o celular', () => {
+  it('mostra hora cheia, meia hora e o primeiro começo de cada brecha', () => {
+    const busy = [busyWith(at(9), at(10)), busyWith(at(13), at(14))];
+    const slots = findSlots(THURSDAY, search({ busy }));
+    expect(mainSlots(slots).map(({ startsAt }) => startsAt)).toEqual([
+      ...[at(10, 15), at(10, 30), at(11)],
+      ...[at(14, 15), at(14, 30), at(15), at(15, 30), at(16), at(16, 30), at(17)],
+    ]);
+  });
+});
+
+describe('quem está remarcando', () => {
+  it('não é atrapalhada pelo próprio horário', () => {
+    const own = busyWith(at(14), at(15));
+    const other = busyWith(at(16), at(17));
+    expect(withoutOwn([own, other], own)).toEqual([other]);
   });
 });
 
