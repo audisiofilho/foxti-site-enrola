@@ -38,10 +38,38 @@ export interface Appointment extends Interval {
 }
 
 /** O que a cliente vê do próprio atendimento. Sem ficha, telefone nem origem. */
-export type ClientAppointment = Omit<
+export interface ClientAppointment extends Pick<
   Appointment,
-  'id' | 'clientId' | 'origin' | 'createdAt' | 'remindedAt'
-> & { clientName: string };
+  | 'code'
+  | 'professionalId'
+  | 'serviceIds'
+  | 'hair'
+  | 'date'
+  | 'startsAt'
+  | 'endsAt'
+  | 'priceInCents'
+  | 'status'
+  | 'note'
+> {
+  clientName: string;
+}
+
+/** Lista o que pode sair, em vez de tirar o que não pode: campo novo nasce escondido. */
+export function toClientView(appointment: Appointment, clientName: string): ClientAppointment {
+  return {
+    clientName,
+    code: appointment.code,
+    professionalId: appointment.professionalId,
+    serviceIds: appointment.serviceIds,
+    hair: appointment.hair,
+    date: appointment.date,
+    startsAt: appointment.startsAt,
+    endsAt: appointment.endsAt,
+    priceInCents: appointment.priceInCents,
+    status: appointment.status,
+    note: appointment.note,
+  };
+}
 
 /** De cada situação, para onde dá para ir. Concluído e cancelado são o fim da linha. */
 const NEXT_STATUSES: Readonly<Record<AppointmentStatus, readonly AppointmentStatus[]>> = {

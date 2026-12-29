@@ -12,6 +12,12 @@ export interface SalonMoment {
   minute: MinuteOfDay;
 }
 
+/** Um período de dias, com as duas pontas incluídas. */
+export interface DateRange {
+  from: LocalDate;
+  to: LocalDate;
+}
+
 export const WEEKDAYS = [
   'sunday',
   'monday',
@@ -87,6 +93,13 @@ export function mondayOf(date: LocalDate): LocalDate {
   const daysSinceMonday =
     (WEEKDAYS.indexOf(weekdayOf(date)) + WEEKDAYS.length - 1) % WEEKDAYS.length;
   return addDays(date, -daysSinceMonday);
+}
+
+export function within<Dated extends { date: LocalDate }>(
+  items: readonly Dated[],
+  { from, to }: DateRange,
+): Dated[] {
+  return items.filter(({ date }) => from <= date && date <= to);
 }
 
 /** Todos os dias de uma ponta à outra, com as duas incluídas. */

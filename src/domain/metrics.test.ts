@@ -2,14 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { EVERY_DAY, aProfessional, at } from './catalog.fixture';
-import {
-  attendanceOf,
-  rankServices,
-  recoveredByWaitlist,
-  revenueOf,
-  within,
-  workloadOf,
-} from './metrics';
+import { attendanceOf, rankServices, recoveredByWaitlist, revenueOf, workloadOf } from './metrics';
 import { busyPeriods } from './records';
 import { anAppointment } from './records.fixture';
 
@@ -83,12 +76,5 @@ describe('faltas, procura e dinheiro', () => {
 
   it('soma o que a lista de espera recuperou', () => {
     expect(recoveredByWaitlist(month)).toEqual({ bookings: 1, priceInCents: 11000 });
-  });
-
-  it('recorta o período com as duas pontas incluídas', () => {
-    const days = ['2026-12-27', '2026-12-28', '2027-01-03', '2027-01-04'] as const;
-    const appointments = days.map((date) => anAppointment({ id: date, date }));
-    const week = within(appointments, { from: '2026-12-28', to: '2027-01-03' });
-    expect(week.map(({ date }) => date)).toEqual(['2026-12-28', '2027-01-03']);
   });
 });

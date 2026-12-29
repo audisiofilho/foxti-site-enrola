@@ -12,6 +12,7 @@ import {
   momentAt,
   mondayOf,
   weekdayOf,
+  within,
 } from './salon-time';
 
 describe('relógio do salão', () => {
@@ -84,6 +85,15 @@ describe('calendário do salão', () => {
   it('lista os dias de uma ponta à outra', () => {
     expect(eachDay('2026-12-30', '2027-01-01')).toEqual(['2026-12-30', '2026-12-31', '2027-01-01']);
     expect(eachDay('2026-12-30', '2026-12-29')).toEqual([]);
+  });
+
+  it('recorta o período com as duas pontas incluídas', () => {
+    const days = ['2026-12-27', '2026-12-28', '2027-01-03', '2027-01-04'] as const;
+    const week = within(
+      days.map((date) => ({ date })),
+      { from: '2026-12-28', to: '2027-01-03' },
+    );
+    expect(week).toEqual([{ date: '2026-12-28' }, { date: '2027-01-03' }]);
   });
 
   it('recusa texto que parece data mas não existe no calendário', () => {

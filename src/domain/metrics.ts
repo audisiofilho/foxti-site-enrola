@@ -6,11 +6,6 @@ import type { Professional } from './catalog';
 import { durationOf } from './interval';
 import type { LocalDate } from './salon-time';
 
-export interface DateRange {
-  from: LocalDate;
-  to: LocalDate;
-}
-
 export interface Workload {
   professionalId: string;
   bookedMinutes: number;
@@ -40,13 +35,6 @@ export interface Revenue {
 export interface Recovery {
   bookings: number;
   priceInCents: number;
-}
-
-export function within(
-  appointments: readonly Appointment[],
-  { from, to }: DateRange,
-): Appointment[] {
-  return appointments.filter(({ date }) => from <= date && date <= to);
 }
 
 /** Quanto da jornada de cada pessoa está tomado por atendimento. */
