@@ -1,0 +1,98 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.empty {
+  padding: var(--space-5);
+  border: var(--line) dashed var(--color-indigo-soft);
+  border-radius: var(--radius-panel);
+}
+
+.opening {
+  overflow: hidden;
+  border: var(--line) solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-plaster);
+}
+
+.opening header {
+  padding: 1rem;
+}
+
+.opening[data-useful='true'] {
+  border-color: var(--color-indigo);
+}
+
+.opening[data-useful='true'] header {
+  background: var(--color-mango);
+}
+
+.opening h2 {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.count {
+  padding: 0.875rem 1rem 0.25rem;
+  font-weight: 700;
+}
+
+.nobody {
+  padding: 0 1rem 1rem;
+  color: var(--color-indigo-soft);
+}
+
+.candidate {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem 0.875rem;
+  padding: 1rem;
+}
+
+.candidate + .candidate {
+  border-top: var(--line) solid var(--color-line);
+}
+
+.hair {
+  margin-top: 0.25rem;
+  color: var(--color-hair);
+}
+
+.who h3 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.waiting {
+  color: var(--color-indigo-soft);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.message {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 48rem) {
+  .candidate {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .actions {
+    grid-column: auto;
+    display: flex;
+  }
+
+  .message {
+    max-width: 40rem;
+    padding-left: 3.25rem;
+  }
+}
