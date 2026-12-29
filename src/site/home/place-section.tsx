@@ -4,6 +4,7 @@ import { WORKING_DAYS, openingHours, type Catalog } from '../../domain/catalog';
 import { closureOn } from '../../domain/holidays';
 import { weekdayOf, type SalonMoment } from '../../domain/salon-time';
 import { useCatalog, useNow } from '../../react/salon-context';
+import { SALON_PHONE, SALON_STREET } from '../../text/salon-info';
 import { formatSpan, formatTime, workingDayName } from '../../text/when';
 import { capitalize } from '../../text/words';
 import { useHairChoice } from '../hair-choice';
@@ -20,9 +21,9 @@ export function PlaceSection() {
         <div>
           <h2 id="onde-fica-titulo">Onde fica</h2>
           <address className={styles.address}>
-            Rua do Novelo, 88, Centro
+            {SALON_STREET}
             <br />
-            (88) 90000-0000
+            {SALON_PHONE}
           </address>
           <p>
             A duas quadras da praça da Matriz, do lado da sombra. Vindo da rodoviária, é uma reta

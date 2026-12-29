@@ -79,12 +79,6 @@
   white-space: nowrap;
 }
 
-.number small {
-  font-family: var(--font-text);
-  font-size: 0.45em;
-  font-weight: 700;
-}
-
 .slot {
   font-size: var(--text-sm);
 }

@@ -10,8 +10,8 @@ export type DayPeriod = (typeof DAY_PERIODS)[number];
 /** Em que parte do dia o atendimento começa. */
 const PERIOD_HOURS: Readonly<Record<DayPeriod, Interval>> = {
   morning: { startsAt: 0, endsAt: 12 * 60 },
-  afternoon: { startsAt: 12 * 60, endsAt: 17 * 60 },
-  evening: { startsAt: 17 * 60, endsAt: 24 * 60 },
+  afternoon: { startsAt: 12 * 60, endsAt: 18 * 60 },
+  evening: { startsAt: 18 * 60, endsAt: 24 * 60 },
 };
 
 export interface WaitlistEntry {

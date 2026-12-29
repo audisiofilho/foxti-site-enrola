@@ -13,7 +13,6 @@ import type { Draw } from './draw';
 import { REGULAR_CLIENTS } from './sample-clients';
 
 const DAYS_BETWEEN_VISITS = 6;
-const IDLE_MINUTES = [30, 45, 60];
 const REGULAR_CLIENT_WEIGHT = 3;
 const NOTE_PROBABILITY = 0.1;
 
@@ -46,6 +45,11 @@ const NOTES = [
   'Primeira vez. Meu cabelo ainda tem química nas pontas.',
 ];
 
+export interface DayRhythm {
+  load: number;
+  gaps: readonly number[];
+}
+
 interface Order extends Quote {
   client: Client;
   serviceIds: readonly string[];
@@ -72,8 +76,8 @@ export class SampleAgenda {
     return this.#appointments;
   }
 
-  /** `load` é a parte da jornada que deve ficar tomada, de 0 a 1. */
-  fillDay(date: LocalDate, load: number): void {
+  /** `load` é a parte da jornada que deve ficar tomada; `gaps`, o tamanho das folgas entre elas. */
+  fillDay(date: LocalDate, { load, gaps }: DayRhythm): void {
     for (const professional of this.#catalog.professionals) {
       for (const free of this.#freeIntervals(professional, date)) {
         let startsAt = roundUpToSlot(free.startsAt);
@@ -84,7 +88,7 @@ export class SampleAgenda {
           if (order) this.#add(order, professional, date, startsAt);
           startsAt += order
             ? roundUpToSlot(order.minutes + this.#catalog.policy.bufferMinutes)
-            : this.#draw.pick(IDLE_MINUTES);
+            : this.#draw.pick(gaps);
         }
       }
     }

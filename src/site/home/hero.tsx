@@ -7,7 +7,8 @@ import { quoteServices } from '../../domain/quote';
 import { useCatalog } from '../../react/salon-context';
 import { useFirstSlot } from '../../scheduling/use-slot-search';
 import { formatDuration, formatShortDay, formatTime } from '../../text/when';
-import { FAMILY_NAMES, TYPE_DESCRIPTIONS, formatAmount } from '../../text/words';
+import { FAMILY_NAMES, TYPE_DESCRIPTIONS } from '../../text/words';
+import { BigPrice } from '../../ui/big-price';
 import { ButtonLink } from '../../ui/button';
 import { LengthChoice } from '../../ui/hair-control/length-choice';
 import { TypeScale } from '../../ui/hair-control/type-scale';
@@ -69,9 +70,7 @@ export function Hero({ ctaRef }: { ctaRef: Ref<HTMLAnchorElement> }) {
           <output className={styles.quote} htmlFor="cabelo">
             <span className={styles.service}>{services[0]?.name}</span>
             <span className={styles.number}>{formatDuration(minutes)}</span>
-            <span className={styles.number}>
-              <small>R$</small> {formatAmount(priceInCents)}
-            </span>
+            <BigPrice cents={priceInCents} className={styles.number} />
           </output>
           <ButtonLink
             ref={ctaRef}

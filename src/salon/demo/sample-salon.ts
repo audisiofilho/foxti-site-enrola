@@ -12,7 +12,7 @@ import {
   type SalonMoment,
 } from '../../domain/salon-time';
 import { createDraw } from './draw';
-import { SampleAgenda } from './sample-agenda';
+import { SampleAgenda, type DayRhythm } from './sample-agenda';
 import { createSampleClients } from './sample-clients';
 import { cancelLongestOf, drawPastFates, missOneOf, remindSomeOf, settleUntil } from './sample-day';
 import { createSampleWaitlist } from './sample-waitlist';
@@ -52,7 +52,7 @@ export function createSampleRecords(
 
   const agenda = new SampleAgenda(base, catalog, draw);
   for (const date of eachDay(addDays(today, -DAYS_OF_HISTORY), addDays(today, DAYS_AHEAD))) {
-    agenda.fillDay(date, expectedLoad(daysBetween(today, date)));
+    agenda.fillDay(date, rhythmAfter(daysBetween(today, date)));
   }
 
   let sample: readonly Appointment[] = agenda.appointments.filter((item) => !isFromVisitor(item));
@@ -69,12 +69,13 @@ export function createSampleRecords(
   };
 }
 
-/** Parte da jornada que deve estar tomada: cheio hoje e amanhã, folgado mais para a frente. */
-function expectedLoad(daysFromToday: number): number {
-  if (daysFromToday <= 1) return 0.84;
-  if (daysFromToday <= 4) return 0.6;
-  if (daysFromToday <= 11) return 0.38;
-  return 0.16;
+/** Cheio hoje, com algum espaço amanhã e folgado mais para a frente, como agenda de verdade. */
+function rhythmAfter(daysFromToday: number): DayRhythm {
+  if (daysFromToday <= 0) return { load: 0.84, gaps: [30, 45, 60] };
+  if (daysFromToday === 1) return { load: 0.72, gaps: [45, 60, 90] };
+  if (daysFromToday <= 4) return { load: 0.5, gaps: [60, 90, 120, 150] };
+  if (daysFromToday <= 11) return { load: 0.32, gaps: [90, 120, 150] };
+  return { load: 0.14, gaps: [90, 120, 180] };
 }
 
 function nextOpenDay(date: LocalDate, { closures }: Catalog): LocalDate {

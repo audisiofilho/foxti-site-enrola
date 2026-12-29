@@ -15,25 +15,31 @@ export interface Guide {
 }
 
 const SAMPLES = 24;
+const ORIGIN: Point = { x: 0, y: 0 };
 
 export function createGuide(start: Point, pullA: Point, pullB: Point, end: Point): Guide {
-  const samples = Array.from({ length: SAMPLES + 1 }, (_, index) =>
-    bezierAt(start, pullA, pullB, end, index / SAMPLES),
+  return guideThrough(
+    Array.from({ length: SAMPLES + 1 }, (_, index) =>
+      bezierAt(start, pullA, pullB, end, index / SAMPLES),
+    ),
   );
-  const distances = samples.reduce<number[]>((walked, point, index) => {
-    const previous = samples[index - 1];
-    const step = previous ? Math.hypot(point.x - previous.x, point.y - previous.y) : 0;
-    return [...walked, (walked.at(-1) ?? 0) + step];
+}
+
+/** Um caminho que passa por vários pontos, em linha reta de um ao outro. */
+export function guideThrough(points: readonly Point[]): Guide {
+  const distances = points.reduce<number[]>((walked, point, index) => {
+    const previous = points[index - 1] ?? point;
+    return [...walked, (walked.at(-1) ?? 0) + distanceBetween(previous, point)];
   }, []);
-  const length = distances.at(-1) ?? 0;
+  const lastIndex = points.length - 1;
 
   return {
-    length,
+    length: distances.at(-1) ?? 0,
     at: (distance) => {
       const found = distances.findIndex((walked) => walked >= distance);
-      const index = Math.min(Math.max(found === -1 ? SAMPLES : found, 1), SAMPLES);
-      const from = samples[index - 1] ?? start;
-      const to = samples[index] ?? end;
+      const index = Math.max(found === -1 ? lastIndex : found, 1);
+      const from = points[index - 1] ?? ORIGIN;
+      const to = points[index] ?? ORIGIN;
       const walkedFrom = distances[index - 1] ?? 0;
       const span = Math.max((distances[index] ?? 0) - walkedFrom, 1e-6);
       const amount = (distance - walkedFrom) / span;
@@ -45,6 +51,10 @@ export function createGuide(start: Point, pullA: Point, pullB: Point, end: Point
       };
     },
   };
+}
+
+function distanceBetween(a: Point, b: Point): number {
+  return Math.hypot(b.x - a.x, b.y - a.y);
 }
 
 /** Deita um cacho reto em cima do caminho. `mirror` -1 enrola para o outro lado. */

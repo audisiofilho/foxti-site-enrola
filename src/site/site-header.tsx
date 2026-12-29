@@ -1,6 +1,6 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { useSalon } from '../react/salon-context';
 import { ButtonLink } from '../ui/button';
 import { Logo } from '../ui/logo';
@@ -17,6 +17,7 @@ const HOME_SECTIONS = [
 export function SiteHeader({ ground = 'plaster' }: { ground?: 'wall' | 'plaster' }) {
   const { demo } = useSalon();
   const { hair } = useHairChoice();
+  const [path] = useLocation();
   return (
     <>
       {demo && (
@@ -38,9 +39,11 @@ export function SiteHeader({ ground = 'plaster' }: { ground?: 'wall' | 'plaster'
           <Link href="/meu-horario" className={styles.own}>
             Meu horário
           </Link>
-          <ButtonLink href="/marcar" look="outline" size="small" className={styles.book}>
-            Marcar horário
-          </ButtonLink>
+          {path !== '/marcar' && (
+            <ButtonLink href="/marcar" look="outline" size="small" className={styles.book}>
+              Marcar horário
+            </ButtonLink>
+          )}
         </nav>
       </header>
     </>

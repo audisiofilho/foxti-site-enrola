@@ -1,0 +1,17 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.strand {
+  overflow: visible;
+}
+
+.strand path {
+  fill: none;
+  stroke: var(--color-hair);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.strand .straight {
+  stroke: var(--color-line);
+}

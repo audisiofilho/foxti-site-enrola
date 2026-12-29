@@ -10,7 +10,15 @@ import {
   formatSpan,
   formatTime,
 } from './when';
-import { countOf, describeHair, formatCode, formatPhone, formatPrice, joinWords } from './words';
+import {
+  countOf,
+  describeHair,
+  formatCode,
+  formatPhone,
+  formatPhoneAsTyped,
+  formatPrice,
+  joinWords,
+} from './words';
 
 describe('datas e horas como a gente fala', () => {
   it('escreve a hora sem zero sobrando', () => {
@@ -53,6 +61,17 @@ describe('palavras do salão', () => {
   it('formata telefone de 10 e de 11 dígitos', () => {
     expect(formatPhone('88900000001')).toBe('(88) 90000-0001');
     expect(formatPhone('8830000001')).toBe('(88) 3000-0001');
+  });
+
+  it('formata o telefone enquanto a pessoa digita e não briga quando ela apaga', () => {
+    const type = (text: string) =>
+      Array.from(text).reduce((shown, key) => formatPhoneAsTyped(shown + key, shown), '');
+    expect(type('88')).toBe('(88');
+    expect(type('8890')).toBe('(88) 90');
+    expect(type('8830000001')).toBe('(88) 3000-0001');
+    expect(type('88900000001')).toBe('(88) 90000-0001');
+    expect(type('889000000019')).toBe('(88) 90000-0001');
+    expect(formatPhoneAsTyped('(88) ', '(88) 9')).toBe('(88) ');
   });
 
   it('junta nomes e acerta o plural', () => {

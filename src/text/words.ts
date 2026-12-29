@@ -67,6 +67,21 @@ export function formatPhone(digits: string): string {
   return `(${areaCode}) ${prefix}-${number.slice(-4)}`;
 }
 
+/**
+ * Põe parênteses e traço enquanto a pessoa digita. Quando ela apaga, não mexe: arrumar o texto nessa
+ * hora devolveria o caractere que ela acabou de tirar.
+ */
+export function formatPhoneAsTyped(typed: string, before: string): string {
+  if (typed.length <= before.length) return typed;
+  const digits = typed.replace(/\D/g, '').slice(0, 11);
+  if (digits.length <= 2) return `(${digits}`;
+  const number = digits.slice(2);
+  const prefixLength = number.length > 8 ? 5 : 4;
+  const prefix = number.slice(0, prefixLength);
+  const ending = number.slice(prefixLength);
+  return `(${digits.slice(0, 2)}) ${prefix}${ending && `-${ending}`}`;
+}
+
 /** K7M4XQ vira "K7M 4XQ", mais fácil de ditar. */
 export function formatCode(code: string): string {
   return `${code.slice(0, 3)}${NO_BREAK_SPACE}${code.slice(3)}`;

@@ -1,0 +1,11 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.price {
+  white-space: nowrap;
+}
+
+.price small {
+  font-family: var(--font-text);
+  font-size: 0.45em;
+  font-weight: 700;
+}
