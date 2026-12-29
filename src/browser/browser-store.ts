@@ -66,3 +66,16 @@ export class BrowserStore<Value> {
     for (const listener of this.#listeners) listener();
   }
 }
+
+/** Abre uma gaveta no navegador. Com o armazenamento bloqueado, ela vale só enquanto a aba vive. */
+export function openStore<Value>(key: string): BrowserStore<Value> {
+  return new BrowserStore<Value>(browserStorage(), window, key);
+}
+
+function browserStorage(): TextStorage {
+  try {
+    return window.localStorage;
+  } catch {
+    return { getItem: () => null, setItem: () => undefined, removeItem: () => undefined };
+  }
+}

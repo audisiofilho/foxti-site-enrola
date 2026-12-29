@@ -1,0 +1,49 @@
+// © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
+
+import type { HairType } from '../domain/hair';
+import { shapeAt, shapeOf, type CurlShape } from './shapes';
+import { traceCurl, type CurlPoint } from './trace';
+
+export interface LineOptions {
+  length: number;
+  /** Altura da volta, do eixo até a ponta. */
+  height: number;
+  strokeWidth: number;
+  openOver?: number;
+  closeOver?: number;
+}
+
+/** Folga mínima entre uma volta e outra, em larguras de traço, para o desenho pequeno não borrar. */
+const TIGHTEST_PITCH_IN_STROKES = 3.3;
+
+/** O cacho em uma linha só, para logo, ícone, divisória e barra de tempo. Todos com a mesma altura. */
+export function curlLine(type: HairType, options: LineOptions): string {
+  return toPath(traceCurl(miniature(shapeOf(type), options), options));
+}
+
+/** Uma linha que começa no 2A e termina no 4C: o trilho do controle. */
+export function scaleLine(options: LineOptions, positionAt: (progress: number) => number): string {
+  return toPath(
+    traceCurl((progress) => miniature(shapeAt(positionAt(progress)), options), options),
+  );
+}
+
+export function toPath(points: readonly CurlPoint[]): string {
+  return points
+    .map(({ x, y }, index) => `${index === 0 ? 'M' : 'L'}${round(x)} ${round(y)}`)
+    .join('');
+}
+
+function miniature(shape: CurlShape, { height, strokeWidth }: LineOptions): CurlShape {
+  const scale = height / shape.radius;
+  return {
+    ...shape,
+    radius: height,
+    pitch: Math.max(shape.pitch * scale, strokeWidth * TIGHTEST_PITCH_IN_STROKES),
+    drift: 0,
+  };
+}
+
+function round(value: number): number {
+  return Math.round(value * 10) / 10;
+}

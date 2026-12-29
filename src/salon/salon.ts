@@ -56,6 +56,8 @@ export interface DemoControls {
  * e o de verdade, no Supabase. Nenhuma tela sabe qual dos dois está usando.
  */
 export interface Salon {
+  /** O catálogo que já dá para mostrar antes de qualquer busca. Null no salão de verdade. */
+  initialCatalog: Catalog | null;
   now(): SalonMoment;
   loadCatalog(): Promise<Catalog>;
   /** Avisa quando qualquer coisa muda, nesta aba ou em outra. Devolve como parar de ouvir. */

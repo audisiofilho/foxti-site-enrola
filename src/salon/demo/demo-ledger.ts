@@ -6,7 +6,7 @@ import { createBookingCode } from '../../domain/booking-code';
 import type { Catalog } from '../../domain/catalog';
 import type { SalonRecords } from '../../domain/records';
 import type { SalonMoment } from '../../domain/salon-time';
-import type { BrowserStore } from './browser-store';
+import type { BrowserStore } from '../../browser/browser-store';
 import { createDemoState, demoNow, resumeDemoState, type DemoState } from './demo-state';
 
 export interface LedgerParts {

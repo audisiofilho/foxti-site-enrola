@@ -16,11 +16,13 @@ import { within } from '../../domain/salon-time';
 import { bookFromWaitlist, joinWaitlist, removeFromWaitlist } from '../../domain/waitlist-agenda';
 import type { BookingDesk, Salon, StaffDesk } from '../salon';
 import { DemoLedger, type LedgerParts } from './demo-ledger';
+import { sampleCatalog } from './sample-catalog';
 
 /** O salão de demonstração: as regras de verdade, com os dados guardados neste navegador. */
 export function createDemoSalon(parts: LedgerParts): Salon {
   const ledger = new DemoLedger(parts);
   return {
+    initialCatalog: sampleCatalog,
     now: () => ledger.now(),
     loadCatalog: () => ledger.read(({ catalog }) => catalog),
     subscribe: (onChange) => ledger.subscribe(onChange),

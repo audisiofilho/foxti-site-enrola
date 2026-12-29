@@ -1,0 +1,86 @@
+// © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
+
+import { findProfessional, findServices } from '../../domain/catalog';
+import { familyOf, type HairLength, type HairType } from '../../domain/hair';
+import { quoteServices } from '../../domain/quote';
+import { useCatalog } from '../../react/salon-context';
+import { formatDuration, formatShortDay, formatTime } from '../../text/when';
+import { FAMILY_NAMES, TYPE_DESCRIPTIONS, formatAmount } from '../../text/words';
+import { ButtonLink } from '../../ui/button';
+import { LengthChoice } from '../../ui/hair-control/length-choice';
+import { TypeScale } from '../../ui/hair-control/type-scale';
+import { useScaleDrag } from '../../ui/hair-control/use-scale-drag';
+import { Strand } from '../../ui/strand';
+import { useHairChoice } from '../hair-choice';
+import { useFirstSlot } from '../use-first-slot';
+import styles from './hero.module.css';
+
+const SHOWCASE_SERVICES = ['corte'];
+
+/** Até onde a mecha vai na tela em cada comprimento. No muito longo, ela sai pela borda. */
+const REACH_BY_LENGTH: Readonly<Record<HairLength, number>> = {
+  short: 0.45,
+  medium: 0.66,
+  long: 0.88,
+  extraLong: 1.2,
+};
+
+/** A primeira tela: o cacho é o controle, e o controle responde com tempo, preço e horário. */
+export function Hero() {
+  const catalog = useCatalog();
+  const { hair, chooseHair } = useHairChoice();
+  const chooseType = (type: HairType) => chooseHair({ ...hair, type });
+  const drag = useScaleDrag(hair.type, chooseType);
+
+  const services = findServices(catalog, SHOWCASE_SERVICES);
+  const { minutes, priceInCents } = quoteServices(services, hair);
+  const firstSlot = useFirstSlot(SHOWCASE_SERVICES, minutes);
+
+  return (
+    <section className={styles.hero} aria-labelledby="abertura">
+      <h1 id="abertura" className={styles.title}>
+        <span>A gente só enrola o cabelo.</span> <span>O horário é na hora.</span>
+      </h1>
+      <div className={styles.pull} {...drag.onStrand}>
+        <Strand
+          position={drag.position}
+          reach={REACH_BY_LENGTH[hair.length]}
+          className={styles.strand}
+        />
+      </div>
+      <div className={styles.panel}>
+        <div className={styles.controls} id="cabelo">
+          <p className={styles.type}>
+            <strong>{hair.type}</strong> {FAMILY_NAMES[familyOf(hair.type)]},{' '}
+            {TYPE_DESCRIPTIONS[hair.type]}
+          </p>
+          <TypeScale type={hair.type} onChange={chooseType} drag={drag} />
+          <LengthChoice
+            length={hair.length}
+            onChange={(length) => chooseHair({ ...hair, length })}
+          />
+        </div>
+        <div className={styles.result}>
+          <output className={styles.quote} htmlFor="cabelo">
+            <span className={styles.service}>{services[0]?.name}</span>
+            <span className={styles.number}>{formatDuration(minutes)}</span>
+            <span className={styles.number}>
+              <small>R$</small> {formatAmount(priceInCents)}
+            </span>
+          </output>
+          <ButtonLink
+            href={`/marcar?servicos=${SHOWCASE_SERVICES.join(',')}`}
+            className={styles.cta}
+          >
+            Marcar horário
+          </ButtonLink>
+          <p className={styles.slot}>
+            {firstSlot
+              ? `Primeiro horário em que cabe: ${formatShortDay(firstSlot.date)}, às ${formatTime(firstSlot.startsAt)}, com ${findProfessional(catalog, firstSlot.professionalId).name}.`
+              : 'Escolha o seu cabelo e veja os horários em que o atendimento inteiro cabe.'}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,73 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.scale {
+  position: relative;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scale:active {
+  cursor: grabbing;
+}
+
+.track {
+  width: 100%;
+  overflow: visible;
+}
+
+.track path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* O dedo arrasta a área inteira; o campo de verdade fica para teclado e leitor de tela. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.thumb {
+  position: absolute;
+  top: 20px;
+  left: var(--center);
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  border: 3px solid var(--color-indigo);
+  border-radius: 50%;
+  background: var(--color-mango);
+}
+
+.input:focus-visible + .thumb {
+  outline: 3px solid var(--color-indigo);
+  outline-offset: 3px;
+}
+
+.marks {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.marks li {
+  padding-block: 0.4375rem;
+}
+
+.current {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}

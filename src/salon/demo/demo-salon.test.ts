@@ -10,7 +10,7 @@ import { quoteServices } from '../../domain/quote';
 import { busyPeriods } from '../../domain/records';
 import { addDays, eachDay, type SalonMoment } from '../../domain/salon-time';
 import type { Salon } from '../salon';
-import { BrowserStore } from './browser-store';
+import { BrowserStore } from '../../browser/browser-store';
 import { openingMoment } from './demo-clock';
 import { createDemoSalon } from './demo-salon';
 import type { DemoState } from './demo-state';

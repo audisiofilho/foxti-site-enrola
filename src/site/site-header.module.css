@@ -1,0 +1,98 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.demo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1.5rem;
+  min-height: 2.75rem;
+  padding-inline: var(--gutter);
+  background: var(--color-indigo);
+  color: var(--color-plaster);
+  font-size: var(--text-xs);
+}
+
+.demo a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.demo a:focus-visible {
+  outline-color: var(--color-mango);
+  outline-offset: -4px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0.625rem var(--gutter);
+}
+
+.onWall {
+  background: var(--color-wall);
+}
+
+.home {
+  flex: none;
+  padding-block: 0.25rem;
+}
+
+.logo {
+  width: auto;
+  height: 2.25rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0 1.75rem;
+  font-weight: 600;
+}
+
+.nav a {
+  white-space: nowrap;
+}
+
+.section,
+.own {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  text-decoration: none;
+}
+
+.section:hover,
+.own:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.section,
+.book {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .demo {
+    justify-content: flex-start;
+    font-size: var(--text-sm);
+  }
+
+  .header {
+    padding-block: 1.125rem;
+  }
+
+  .logo {
+    height: 2.75rem;
+  }
+
+  .section,
+  .book {
+    display: inline-flex;
+  }
+}

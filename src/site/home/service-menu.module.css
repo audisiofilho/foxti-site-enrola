@@ -1,0 +1,123 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: var(--space-8) var(--gutter) var(--space-9);
+}
+
+.intro {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: 30rem;
+}
+
+.intro h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.hair {
+  display: grid;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.list {
+  border-top: var(--line) solid var(--color-indigo);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.125rem 1rem;
+  padding-block: 1.125rem;
+  border-bottom: var(--line) solid var(--color-line);
+}
+
+.row h3 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.price {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: right;
+}
+
+.summary {
+  grid-column: 1 / -1;
+  color: var(--color-indigo-soft);
+  font-size: var(--text-sm);
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.time svg {
+  overflow: visible;
+}
+
+.time path {
+  fill: none;
+  stroke: var(--color-hair);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.action {
+  align-self: center;
+  justify-self: end;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.row:hover {
+  background: linear-gradient(to right, transparent, var(--color-wall-soft) 12% 88%, transparent);
+}
+
+@media (min-width: 60rem) {
+  .section {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .intro {
+    position: sticky;
+    top: 2.5rem;
+    align-self: start;
+  }
+
+  .row {
+    padding-block: 1.25rem;
+  }
+}

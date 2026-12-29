@@ -1,5 +1,20 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-export function App() {
-  return <h1>A gente só enrola o cabelo. O horário é na hora.</h1>;
+import { Route, Router, Switch } from 'wouter';
+import { SalonProvider } from './react/salon-context';
+import type { Salon } from './salon/salon';
+import { HomePage } from './site/home/home-page';
+
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export function App({ salon }: { salon: Salon }) {
+  return (
+    <Router base={BASE_PATH}>
+      <SalonProvider salon={salon}>
+        <Switch>
+          <Route path="/" component={HomePage} />
+        </Switch>
+      </SalonProvider>
+    </Router>
+  );
 }
