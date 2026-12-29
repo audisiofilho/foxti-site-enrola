@@ -30,6 +30,21 @@
   font-weight: 600;
 }
 
+.when em {
+  color: var(--color-urucum);
+  font-style: normal;
+}
+
+.ticket[data-status='cancelled'] strong {
+  color: var(--color-indigo-soft);
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+}
+
+.ticket[data-status='cancelled'] .stub strong {
+  text-decoration: none;
+}
+
 .details {
   display: grid;
   grid-template-columns: auto 1fr;

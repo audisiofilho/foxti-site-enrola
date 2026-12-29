@@ -16,9 +16,12 @@ export function AppointmentTicket({ appointment }: { appointment: ClientAppointm
   const { date, startsAt, endsAt, professionalId, serviceIds, hair, priceInCents } = appointment;
   const services = findServices(catalog, serviceIds).map(({ name }) => name);
   return (
-    <div className={styles.ticket}>
+    <div className={styles.ticket} data-status={appointment.status}>
       <p className={styles.when}>
-        <span>{capitalize(formatDay(date))}</span>
+        <span>
+          {capitalize(formatDay(date))}
+          {appointment.status === 'cancelled' && <em>, cancelado</em>}
+        </span>
         <strong>
           {formatTime(startsAt)} <small>até {formatTime(endsAt)}</small>
         </strong>

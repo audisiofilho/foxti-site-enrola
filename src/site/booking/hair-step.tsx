@@ -15,14 +15,14 @@ import { useHairChoice } from '../hair-choice';
 import styles from './hair-step.module.css';
 import { Step } from './step';
 
-export function HairStep() {
+export function HairStep({ number }: { number: number }) {
   const { hair, chooseHair } = useHairChoice();
   const chooseType = (type: HairType) => chooseHair({ ...hair, type });
   const drag = useScaleDrag(hair.type, chooseType);
   return (
     <Step
       id="hair"
-      number={1}
+      number={number}
       title="Seu cabelo"
       hint="Arraste até parecer com o seu. É ele que diz quanto tempo reservar."
     >

@@ -1,0 +1,57 @@
+[
+  {
+    "path": "/",
+    "title": "Enrola, salão de cabelo ondulado, cacheado e crespo",
+    "description": "Veja o tempo e o preço do corte para o seu cabelo, do 2A ao 4C, e marque o horário pelo celular."
+  },
+  {
+    "path": "/marcar",
+    "title": "Marcar horário no Enrola",
+    "description": "Escolha o cabelo, o serviço e a hora. Só aparece horário em que o atendimento inteiro cabe."
+  },
+  {
+    "path": "/marcado",
+    "title": "Horário marcado no Enrola",
+    "description": "O código da sua marcação, o convite para o calendário e o texto para mandar no WhatsApp."
+  },
+  {
+    "path": "/meu-horario",
+    "title": "Meu horário no Enrola",
+    "description": "Ache a sua marcação pelo código para ver, remarcar ou cancelar."
+  },
+  {
+    "path": "/lista-de-espera",
+    "title": "Lista de espera do Enrola",
+    "description": "Sem horário no dia que você quer? Deixe os dias e períodos que servem e o salão chama."
+  },
+  {
+    "path": "/painel",
+    "title": "Agenda de hoje, painel do Enrola",
+    "description": "A agenda do salão com uma coluna para cada profissional."
+  },
+  {
+    "path": "/painel/lembretes",
+    "title": "Lembretes, painel do Enrola",
+    "description": "Quem vem no próximo dia de trabalho, com a mensagem pronta."
+  },
+  {
+    "path": "/painel/encaixes",
+    "title": "Encaixes, painel do Enrola",
+    "description": "Quem da lista de espera cabe nos horários que vagaram."
+  },
+  {
+    "path": "/painel/clientes",
+    "title": "Clientes, painel do Enrola",
+    "description": "A ficha de cada cliente, com cabelo, histórico, recados e faltas."
+  },
+  {
+    "path": "/painel/salao",
+    "title": "Serviços e equipe, painel do Enrola",
+    "description": "Serviços, preços, equipe, jornada e regras da casa."
+  },
+  {
+    "path": "/painel/numeros",
+    "title": "Números, painel do Enrola",
+    "description": "Ocupação, faltas, serviços mais pedidos e previsto da semana."
+  }
+]

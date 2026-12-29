@@ -5,12 +5,13 @@ import { useSalon } from '../react/salon-context';
 import { ButtonLink } from '../ui/button';
 import { Logo } from '../ui/logo';
 import { useHairChoice } from './hair-choice';
+import { SectionLink } from './section-link';
 import styles from './site-header.module.css';
 
 const HOME_SECTIONS = [
-  { href: '/#servicos', label: 'Serviços' },
-  { href: '/#equipe', label: 'Quem atende' },
-  { href: '/#onde-fica', label: 'Onde fica' },
+  { section: 'servicos', label: 'Serviços' },
+  { section: 'equipe', label: 'Quem atende' },
+  { section: 'onde-fica', label: 'Onde fica' },
 ];
 
 /** `ground` é a cor em que o cabeçalho se apoia: parede pintada na abertura, cal no resto do site. */
@@ -31,10 +32,10 @@ export function SiteHeader({ ground = 'plaster' }: { ground?: 'wall' | 'plaster'
           <Logo type={hair.type} className={styles.logo} />
         </Link>
         <nav className={styles.nav} aria-label="Site">
-          {HOME_SECTIONS.map(({ href, label }) => (
-            <Link key={href} href={href} className={styles.section}>
+          {HOME_SECTIONS.map(({ section, label }) => (
+            <SectionLink key={section} section={section} className={styles.section}>
               {label}
-            </Link>
+            </SectionLink>
           ))}
           <Link href="/meu-horario" className={styles.own}>
             Meu horário

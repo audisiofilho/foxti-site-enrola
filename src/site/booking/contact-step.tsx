@@ -14,22 +14,31 @@ const LONGEST_NAME = 80;
 const LONGEST_NOTE = 240;
 
 interface ContactStepProps {
+  number: number;
   contact: Contact;
-  note: string;
+  /** Sem recado, o campo não aparece. */
+  note?: string;
   /** Campos com problema, só depois que a pessoa tentou marcar. */
   problems: readonly ContactField[];
   onContact: (contact: Contact) => void;
-  onNote: (note: string) => void;
+  onNote?: (note: string) => void;
 }
 
-export function ContactStep({ contact, note, problems, onContact, onNote }: ContactStepProps) {
+export function ContactStep({
+  number,
+  contact,
+  note,
+  problems,
+  onContact,
+  onNote,
+}: ContactStepProps) {
   const { demo } = useSalon();
   const problemWith = (field: ContactField) =>
     problems.includes(field) ? CONTACT_MESSAGES[field] : undefined;
   return (
     <Step
       id="contact"
-      number={5}
+      number={number}
       title="Seus dados"
       hint={
         demo
@@ -71,13 +80,15 @@ export function ContactStep({ contact, note, problems, onContact, onNote }: Cont
           }
         />
       </div>
-      <TextArea
-        label="Recado para o salão"
-        hint="Se quiser. Alergia, criança junto, uma foto que você vai levar."
-        maxLength={LONGEST_NOTE}
-        value={note}
-        onChange={({ target }) => onNote(target.value)}
-      />
+      {onNote && (
+        <TextArea
+          label="Recado para o salão"
+          hint="Se quiser. Alergia, criança junto, uma foto que você vai levar."
+          maxLength={LONGEST_NOTE}
+          value={note}
+          onChange={({ target }) => onNote(target.value)}
+        />
+      )}
     </Step>
   );
 }

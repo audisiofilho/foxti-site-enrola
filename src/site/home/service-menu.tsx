@@ -12,6 +12,7 @@ import { describeHair, formatPrice } from '../../text/words';
 import { CurlGlyph } from '../../ui/curl-glyph';
 import { useElementWidth } from '../../ui/use-element-width';
 import { useHairChoice } from '../hair-choice';
+import { SectionLink } from '../section-link';
 import styles from './service-menu.module.css';
 
 /** O cabelo que mais demora, para a régua ter sempre o mesmo tamanho. */
@@ -39,7 +40,8 @@ export function ServiceMenu() {
         <p className={styles.hair}>
           <CurlGlyph type={hair.type} length={72} />
           <span>
-            Para cabelo {describeHair(hair)}. <Link href="/#cabelo">Trocar o cabelo</Link>
+            Para cabelo {describeHair(hair)}.{' '}
+            <SectionLink section="cabelo">Trocar o cabelo</SectionLink>
           </span>
         </p>
         <p>

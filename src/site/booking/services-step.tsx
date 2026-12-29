@@ -11,19 +11,20 @@ import styles from './services-step.module.css';
 import { Step } from './step';
 
 interface ServicesStepProps {
+  number: number;
   hair: HairProfile;
   chosen: readonly string[];
   onChange: (serviceIds: readonly string[]) => void;
 }
 
-export function ServicesStep({ hair, chosen, onChange }: ServicesStepProps) {
+export function ServicesStep({ number, hair, chosen, onChange }: ServicesStepProps) {
   const services = activeServices(useCatalog());
   const toggle = (id: string) =>
     onChange(chosen.includes(id) ? chosen.filter((other) => other !== id) : [...chosen, id]);
   return (
     <Step
       id="services"
-      number={2}
+      number={number}
       title="O que você quer fazer"
       hint="Pode escolher mais de um. O tempo e o preço somam."
     >

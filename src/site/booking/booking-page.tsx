@@ -65,8 +65,9 @@ export function BookingPage() {
         <form className={styles.form} onSubmit={(event) => void submit(event)} noValidate>
           <div className={styles.steps}>
             <h1>Marcar horário</h1>
-            <HairStep />
+            <HairStep number={1} />
             <ServicesStep
+              number={2}
               hair={hair}
               chosen={serviceIds}
               onChange={(next) => change({ serviceIds: next })}
@@ -100,6 +101,7 @@ export function BookingPage() {
               )}
             </Step>
             <ContactStep
+              number={5}
               contact={contact}
               note={note}
               problems={hasTried ? contactProblems(contact) : []}
