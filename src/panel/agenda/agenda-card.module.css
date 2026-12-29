@@ -61,8 +61,14 @@
 }
 
 .card[data-short='true'] .services,
-.card[data-short='true'] .hair,
 .card[data-short='true'] em {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.card[data-short='true'] .hair {
   display: none;
 }
 

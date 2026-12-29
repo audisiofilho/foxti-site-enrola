@@ -5,7 +5,7 @@ import { isLate, minutesUntilStart, type Appointment } from '../../domain/appoin
 import { findServices } from '../../domain/catalog';
 import { durationOf } from '../../domain/interval';
 import { findRecord } from '../../domain/records';
-import { formatDuration, formatSpan, formatTime } from '../../text/when';
+import { formatDuration, formatTime } from '../../text/when';
 import { STATUS_NAMES, joinWords } from '../../text/words';
 import { CurlGlyph } from '../../ui/curl-glyph';
 import { usePanel } from '../panel-data';
@@ -23,7 +23,7 @@ interface AgendaCardProps {
 /** Um atendimento na grade. A cor diz a situação e o fio diz que cabelo vem aí. */
 export function AgendaCard({ appointment, isHighlighted, style, onOpen }: AgendaCardProps) {
   const { now, catalog, records } = usePanel();
-  const { status, startsAt, hair, serviceIds, clientId } = appointment;
+  const { status, startsAt, endsAt, hair, serviceIds, clientId } = appointment;
   const client = findRecord(records.clients, clientId);
   const services = joinWords(findServices(catalog, serviceIds).map(({ name }) => name));
   const late = isLate(appointment, catalog.policy, now);
@@ -40,15 +40,17 @@ export function AgendaCard({ appointment, isHighlighted, style, onOpen }: Agenda
       data-short={durationOf(appointment) < SHORT_MINUTES}
       data-highlighted={isHighlighted}
       onClick={onOpen}
-      aria-label={`${client.name}, ${formatSpan(appointment)}, ${services}, ${label}`}
     >
       <span className={styles.top}>
-        <span>{formatTime(startsAt)}</span>
+        <span>
+          {formatTime(startsAt)}
+          <span className="visually-hidden"> até {formatTime(endsAt)}, </span>
+        </span>
         <CurlGlyph type={hair.type} length={26} className={styles.hair} />
       </span>
       <strong>{client.name}</strong>
       <span className={styles.services}>{services}</span>
-      {(late || status !== 'confirmed') && <em>{label}</em>}
+      <em className={status === 'confirmed' && !late ? 'visually-hidden' : undefined}>{label}</em>
     </button>
   );
 }

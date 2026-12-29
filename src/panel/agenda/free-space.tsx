@@ -43,15 +43,16 @@ export function FreeSpace({ interval, professional, date, style, onBook }: FreeS
       style={style}
       data-waiting={Boolean(waiting)}
       onClick={book}
-      aria-label={`Livre com ${professional.name} ${formatSpan(interval)}. Marcar aqui.`}
     >
-      {isWorthSaying && (
-        <span>
-          {waiting
-            ? `Vagou. ${countOf(waiting, 'pessoa', 'pessoas')} da lista ${waiting === 1 ? 'cabe' : 'cabem'}`
-            : `Livre, ${formatDuration(durationOf(interval))}`}
-        </span>
-      )}
+      <span className={isWorthSaying ? undefined : 'visually-hidden'}>
+        {waiting
+          ? `Vagou. ${countOf(waiting, 'pessoa', 'pessoas')} da lista ${waiting === 1 ? 'cabe' : 'cabem'}`
+          : `Livre, ${formatDuration(durationOf(interval))}`}
+      </span>
+      <span className="visually-hidden">
+        {' '}
+        com {professional.name}, {formatSpan(interval)}. Marcar aqui.
+      </span>
     </button>
   );
 }

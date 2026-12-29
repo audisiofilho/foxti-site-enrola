@@ -39,7 +39,11 @@ export function RevenueChart({ week, appointments }: RevenueChartProps) {
             <li key={date}>
               <button
                 type="button"
-                aria-label={`${formatDay(date)}: ${closure ? `fechado, ${closure.reason}` : `${formatPrice(earnedInCents)} já atendidos e ${formatPrice(bookedInCents)} ainda marcados`}`}
+                aria-label={
+                  closure
+                    ? `${formatDay(date)}: fechado, ${closure.reason}`
+                    : `${formatPrice(total)} em ${formatDay(date)}: ${formatPrice(earnedInCents)} já atendidos e ${formatPrice(bookedInCents)} ainda marcados`
+                }
               >
                 <span className={styles.total}>{total > 0 && formatAmount(total)}</span>
                 <span className={styles.stack} style={sized(total / highest)}>

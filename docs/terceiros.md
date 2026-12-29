@@ -16,10 +16,12 @@ site.
 
 ## Só no desenvolvimento
 
-| Nome                      | Para quê         | Licença    |
-| ------------------------- | ---------------- | ---------- |
-| Vite                      | Servidor e build | MIT        |
-| TypeScript                | Tipos            | Apache 2.0 |
-| Vitest                    | Testes           | MIT        |
-| ESLint, typescript-eslint | Lint             | MIT        |
-| Prettier                  | Formatação       | MIT        |
+| Nome                      | Para quê                             | Licença    |
+| ------------------------- | ------------------------------------ | ---------- |
+| Vite                      | Servidor e build                     | MIT        |
+| TypeScript                | Tipos                                | Apache 2.0 |
+| Vitest                    | Testes                               | MIT        |
+| Playwright                | Testes no navegador                  | Apache 2.0 |
+| axe-core                  | Conferir a acessibilidade nos testes | MPL 2.0    |
+| ESLint, typescript-eslint | Lint                                 | MIT        |
+| Prettier                  | Formatação                           | MIT        |
