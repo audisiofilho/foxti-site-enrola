@@ -10,6 +10,7 @@ const CANCELLED_PROBABILITY = 0.05;
 const MINUTES_ARRIVING_EARLY = 10;
 const MINUTES_TO_FILL_AN_OPENING = 100;
 const SHORTEST_OPENING_MINUTES = 75;
+const UPCOMING_TO_KEEP_THE_DAY_FULL = 4;
 const SHARE_ALREADY_REMINDED = 0.35;
 const DONE_BEFORE_A_NO_SHOW = 3;
 
@@ -48,13 +49,17 @@ export function missOneOf(appointments: Agenda, date: LocalDate): Agenda {
   return change(appointments, missed, { status: 'noShow' });
 }
 
-/** Cancela o atendimento mais longo do dia que ainda dá tempo de preencher. */
+/** Cancela o atendimento mais longo que ainda dá tempo de preencher, se o dia continuar cheio. */
 export function cancelLongestOf(appointments: Agenda, date: LocalDate, now: SalonMoment): Agenda {
-  const [longest] = appointments
+  const upcoming = appointments.filter(
+    (item) =>
+      item.date === date && item.status === 'confirmed' && minutesUntilStart(item, now) >= 0,
+  );
+  if (upcoming.length < UPCOMING_TO_KEEP_THE_DAY_FULL) return appointments;
+
+  const [longest] = upcoming
     .filter(
       (item) =>
-        item.date === date &&
-        item.status === 'confirmed' &&
         durationOf(item) >= SHORTEST_OPENING_MINUTES &&
         minutesUntilStart(item, now) >= MINUTES_TO_FILL_AN_OPENING,
     )
