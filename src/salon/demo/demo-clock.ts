@@ -1,8 +1,8 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
 import type { Closure } from '../../domain/catalog';
-import { closureOn } from '../../domain/holidays';
-import { addDays, weekdayOf, type LocalDate, type SalonMoment } from '../../domain/salon-time';
+import { closureOn, nextOpenDay } from '../../domain/holidays';
+import { weekdayOf, type LocalDate, type SalonMoment } from '../../domain/salon-time';
 
 interface Rhythm {
   /** Faixa em que a agenda tem passado, presente e futuro para mostrar. */
@@ -34,7 +34,7 @@ export function openingMoment(realNow: SalonMoment, closures: readonly Closure[]
   const { livelyFrom, livelyUntil } = rhythmOf(realNow.date);
   if (isOpenDay && realNow.minute >= livelyFrom && realNow.minute < livelyUntil) return realNow;
 
-  let date = isOpenDay && realNow.minute < livelyFrom ? realNow.date : addDays(realNow.date, 1);
-  while (closureOn(date, closures)) date = addDays(date, 1);
+  const opensLater = isOpenDay && realNow.minute < livelyFrom;
+  const date = opensLater ? realNow.date : nextOpenDay(realNow.date, closures);
   return { date, minute: rhythmOf(date).busiest };
 }

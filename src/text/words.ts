@@ -1,5 +1,6 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
+import type { AppointmentStatus } from '../domain/appointment';
 import { familyOf, type HairLength, type HairProfile, type HairType } from '../domain/hair';
 import type { DayPeriod } from '../domain/waitlist';
 
@@ -39,6 +40,15 @@ export const PERIOD_NAMES: Readonly<Record<DayPeriod, string>> = {
   morning: 'Manhã',
   afternoon: 'Tarde',
   evening: 'Noite',
+};
+
+export const STATUS_NAMES: Readonly<Record<AppointmentStatus, string>> = {
+  confirmed: 'Confirmado',
+  arrived: 'Chegou',
+  inService: 'Em atendimento',
+  done: 'Concluído',
+  noShow: 'Faltou',
+  cancelled: 'Cancelado',
 };
 
 /** "cacheado 3B, médio" */

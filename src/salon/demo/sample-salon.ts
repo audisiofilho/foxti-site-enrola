@@ -2,7 +2,7 @@
 
 import type { Appointment } from '../../domain/appointment';
 import { shiftOn, type Catalog } from '../../domain/catalog';
-import { closureOn } from '../../domain/holidays';
+import { nextOpenDay } from '../../domain/holidays';
 import type { SalonRecords, TimeBlock } from '../../domain/records';
 import {
   addDays,
@@ -39,7 +39,7 @@ export function createSampleRecords(
 ): SalonRecords {
   const today = now.date;
   const draw = createDraw(daysBetween(FIRST_SEED_DAY, today));
-  const nextDay = nextOpenDay(today, catalog);
+  const nextDay = nextOpenDay(today, catalog.closures);
   const base: SalonRecords = {
     clients: [...createSampleClients(draw), ...visitor.clients],
     appointments: visitor.appointments,
@@ -76,12 +76,6 @@ function rhythmAfter(daysFromToday: number): DayRhythm {
   if (daysFromToday <= 4) return { load: 0.5, gaps: [60, 90, 120, 150] };
   if (daysFromToday <= 11) return { load: 0.32, gaps: [90, 120, 150] };
   return { load: 0.14, gaps: [90, 120, 180] };
-}
-
-function nextOpenDay(date: LocalDate, { closures }: Catalog): LocalDate {
-  let next = addDays(date, 1);
-  while (closureOn(next, closures)) next = addDays(next, 1);
-  return next;
 }
 
 function lastHourOf(

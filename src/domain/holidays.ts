@@ -46,3 +46,16 @@ export function closureOn(date: LocalDate, ownClosures: readonly Closure[]): Clo
   if (weekdayOf(date) === 'sunday') return { date, reason: 'Domingo' };
   return holidayOn(date) ?? ownClosures.find((closure) => closure.date === date) ?? null;
 }
+
+/** O próximo dia em que o salão abre, sem contar o próprio dia. */
+export function nextOpenDay(date: LocalDate, ownClosures: readonly Closure[]): LocalDate {
+  let next = addDays(date, 1);
+  while (closureOn(next, ownClosures)) next = addDays(next, 1);
+  return next;
+}
+
+export function previousOpenDay(date: LocalDate, ownClosures: readonly Closure[]): LocalDate {
+  let previous = addDays(date, -1);
+  while (closureOn(previous, ownClosures)) previous = addDays(previous, -1);
+  return previous;
+}

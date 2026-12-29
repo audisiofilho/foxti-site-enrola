@@ -1,0 +1,35 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.pair,
+.when {
+  display: grid;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.when {
+  grid-template-columns: 1fr 1fr;
+}
+
+.when > :first-child {
+  grid-column: 1 / -1;
+}
+
+.total {
+  font-weight: 700;
+}
+
+.problem {
+  color: var(--color-urucum);
+  font-weight: 700;
+}

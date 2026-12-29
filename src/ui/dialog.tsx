@@ -1,6 +1,6 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import { useId, type ReactNode, type Ref } from 'react';
+import { useEffect, useId, useRef, type ReactNode, type Ref } from 'react';
 import styles from './dialog.module.css';
 import { Icon } from './icon';
 
@@ -39,4 +39,14 @@ export function Dialog({ ref, title, onClose, children }: DialogProps) {
       </div>
     </dialog>
   );
+}
+
+/** Uma janela que já nasce aberta. Some quando quem a criou para de desenhar. */
+export function OpenDialog(props: Omit<DialogProps, 'ref'>) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
+  return <Dialog ref={ref} {...props} />;
 }

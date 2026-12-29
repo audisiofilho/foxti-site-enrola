@@ -1,7 +1,7 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
 import { describe, expect, it } from 'vitest';
-import { closureOn, easterOf, holidayOn } from './holidays';
+import { closureOn, easterOf, holidayOn, nextOpenDay, previousOpenDay } from './holidays';
 
 describe('feriados', () => {
   it('acerta a Páscoa, da mais cedo à mais tarde', () => {
@@ -31,6 +31,12 @@ describe('feriados', () => {
 describe('dias em que o salão não abre', () => {
   it('fecha aos domingos', () => {
     expect(closureOn('2027-01-03', [])?.reason).toBe('Domingo');
+  });
+
+  it('acha o dia aberto antes e depois, pulando feriado e domingo', () => {
+    expect(nextOpenDay('2026-12-31', [])).toBe('2027-01-02');
+    expect(nextOpenDay('2027-01-02', [])).toBe('2027-01-04');
+    expect(previousOpenDay('2027-01-04', [])).toBe('2027-01-02');
   });
 
   it('fecha nos dias que o próprio salão marcou', () => {
