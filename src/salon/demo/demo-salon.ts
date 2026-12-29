@@ -148,5 +148,6 @@ function createStaffDesk(ledger: DemoLedger): StaffDesk {
         professionals: replaceById(catalog.professionals, professional),
       })),
     savePolicy: (policy) => ledger.changeCatalog((catalog) => ({ ...catalog, policy })),
+    saveClosures: (closures) => ledger.changeCatalog((catalog) => ({ ...catalog, closures })),
   };
 }

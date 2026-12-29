@@ -3,7 +3,7 @@
 import type { BookingRequest } from '../domain/agenda';
 import type { Appointment, AppointmentStatus, ClientAppointment } from '../domain/appointment';
 import type { BusyPeriod, Slot } from '../domain/availability';
-import type { Catalog, Professional, SalonPolicy, Service } from '../domain/catalog';
+import type { Catalog, Closure, Professional, SalonPolicy, Service } from '../domain/catalog';
 import type { Client } from '../domain/client';
 import type { SalonRecords, TimeBlock } from '../domain/records';
 import type { DateRange, SalonMoment } from '../domain/salon-time';
@@ -36,6 +36,8 @@ export interface StaffDesk {
   saveService(service: Service): Promise<void>;
   saveProfessional(professional: Professional): Promise<void>;
   savePolicy(policy: SalonPolicy): Promise<void>;
+  /** Dias em que o salão decidiu não abrir, além de domingo e feriado. */
+  saveClosures(closures: readonly Closure[]): Promise<void>;
 }
 
 /** Quem pode abrir o painel. */

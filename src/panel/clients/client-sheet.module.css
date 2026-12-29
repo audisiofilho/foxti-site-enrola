@@ -1,0 +1,100 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.sheet {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.back {
+  justify-self: start;
+}
+
+.sheet h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.sheet h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.hair {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.375rem;
+  font-weight: 600;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 2rem;
+}
+
+.numbers dt {
+  color: var(--color-indigo-soft);
+  font-size: var(--text-sm);
+}
+
+.numbers dd {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.numbers [data-warning='true'] dd {
+  color: var(--color-urucum);
+}
+
+.note {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.note > :first-child {
+  width: 100%;
+}
+
+.history {
+  border-top: var(--line) solid var(--color-line);
+}
+
+.history li {
+  padding-block: 0.625rem;
+  border-bottom: var(--line) solid var(--color-line);
+  font-size: var(--text-sm);
+}
+
+.history li > p:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--text-md);
+}
+
+.history li[data-status='noShow'] span {
+  color: var(--color-urucum);
+  font-weight: 700;
+}
+
+.history li[data-status='cancelled'] {
+  color: var(--color-indigo-soft);
+}
+
+.quote {
+  color: var(--color-indigo-soft);
+}
+
+@media (min-width: 60rem) {
+  .back {
+    display: none;
+  }
+}

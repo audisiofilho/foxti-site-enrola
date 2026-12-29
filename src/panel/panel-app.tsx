@@ -2,11 +2,13 @@
 
 import { Route, Switch } from 'wouter';
 import { AgendaPage } from './agenda/agenda-page';
+import { ClientsPage } from './clients/clients-page';
 import { NotifierProvider } from './notifier';
 import { PanelDataProvider } from './panel-data';
 import { OpeningsPage } from './openings/openings-page';
 import { PanelLayout } from './panel-layout';
 import { RemindersPage } from './reminders/reminders-page';
+import { SettingsPage } from './settings/settings-page';
 
 /** O painel da equipe. Chega em um arquivo separado, para não pesar no site de quem só marca. */
 export default function PanelApp() {
@@ -18,6 +20,8 @@ export default function PanelApp() {
             <Route path="/painel" component={AgendaPage} />
             <Route path="/painel/lembretes" component={RemindersPage} />
             <Route path="/painel/encaixes" component={OpeningsPage} />
+            <Route path="/painel/clientes" component={ClientsPage} />
+            <Route path="/painel/salao" component={SettingsPage} />
           </Switch>
         </PanelLayout>
       </NotifierProvider>
