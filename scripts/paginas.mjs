@@ -10,6 +10,8 @@ import pages from '../src/pages.json' with { type: 'json' };
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 const [home] = pages;
+/** O endereço no ar, que o WhatsApp e os buscadores leem. É o mesmo que está em index.html. */
+const PUBLIC_URL = 'https://audisiofilho.github.io/foxti-site-enrola/';
 
 const escapeHtml = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 
@@ -17,7 +19,7 @@ function render({ path, title, description }) {
   return template
     .replaceAll(escapeHtml(home.title), escapeHtml(title))
     .replaceAll(escapeHtml(home.description), escapeHtml(description))
-    .replaceAll('data-page="/"', `data-page="${path}"`);
+    .replaceAll(`"${PUBLIC_URL}"`, `"${new URL(path.slice(1), PUBLIC_URL)}"`);
 }
 
 async function save(file, html) {
