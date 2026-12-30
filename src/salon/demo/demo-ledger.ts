@@ -28,20 +28,21 @@ interface Booked {
  */
 export class DemoLedger {
   readonly #parts: LedgerParts;
+  #isOpen = false;
 
   constructor(parts: LedgerParts) {
     this.#parts = parts;
-    const { store, readRealClock } = parts;
-    store.write(resumeDemoState(store.read(), readRealClock()));
   }
 
+  /** Montar um mês de agenda custa. Espera a primeira pergunta, que vem depois da primeira tela. */
   get state(): DemoState {
     const { store, readRealClock } = this.#parts;
     const saved = store.read();
-    if (saved) return saved;
-    const fresh = createDemoState(readRealClock());
-    store.write(fresh);
-    return fresh;
+    if (this.#isOpen && saved) return saved;
+    this.#isOpen = true;
+    const state = resumeDemoState(saved, readRealClock());
+    store.write(state);
+    return state;
   }
 
   now(): SalonMoment {

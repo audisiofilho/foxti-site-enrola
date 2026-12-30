@@ -1,14 +1,14 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
 import type { Appointment, AppointmentOrigin } from '../../domain/appointment';
-import { freeIntervals } from '../../domain/availability';
+import { freeIntervals, type BusyPeriod } from '../../domain/availability';
 import { createBookingCode } from '../../domain/booking-code';
 import { findServices, type Catalog, type Professional } from '../../domain/catalog';
 import type { Client } from '../../domain/client';
 import { familyOf } from '../../domain/hair';
 import { quoteServices, roundUpToSlot, type Quote } from '../../domain/quote';
 import { busyPeriods, type SalonRecords } from '../../domain/records';
-import { addDays, daysBetween, type LocalDate, type MinuteOfDay } from '../../domain/salon-time';
+import { addDays, type LocalDate, type MinuteOfDay } from '../../domain/salon-time';
 import type { Draw } from './draw';
 import { REGULAR_CLIENTS } from './sample-clients';
 
@@ -57,15 +57,18 @@ interface Order extends Quote {
 
 /** Enche a agenda de exemplo em volta do que já existe, com as mesmas regras do salão de verdade. */
 export class SampleAgenda {
-  readonly #records: SalonRecords;
+  readonly #clients: readonly Client[];
+  readonly #busyBefore: readonly BusyPeriod[];
   readonly #catalog: Catalog;
   readonly #draw: Draw;
   readonly #appointments: Appointment[];
   readonly #regulars: ReadonlySet<Client>;
-  readonly #lastVisit = new Map<string, LocalDate>();
+  /** A partir de que dia cada cliente pode voltar. */
+  readonly #restedOn = new Map<string, LocalDate>();
 
   constructor(records: SalonRecords, catalog: Catalog, draw: Draw) {
-    this.#records = records;
+    this.#clients = records.clients;
+    this.#busyBefore = busyPeriods(records);
     this.#catalog = catalog;
     this.#draw = draw;
     this.#appointments = [...records.appointments];
@@ -94,14 +97,11 @@ export class SampleAgenda {
     }
   }
 
+  /** Cada dia de cada profissional é preenchido uma vez, então só conta o que já existia antes. */
   #freeIntervals(professional: Professional, date: LocalDate) {
-    const isOnDate = (item: { date: LocalDate }) => item.date === date;
-    const busy = busyPeriods({
-      appointments: this.#appointments.filter(isOnDate),
-      blocks: this.#records.blocks.filter(isOnDate),
-    });
     const { closures, policy } = this.#catalog;
-    return freeIntervals(professional, date, { busy, closures }, policy.bufferMinutes);
+    const occupancy = { busy: this.#busyBefore, closures };
+    return freeIntervals(professional, date, occupancy, policy.bufferMinutes);
   }
 
   #drawOrder(professional: Professional, date: LocalDate, availableMinutes: number): Order | null {
@@ -117,10 +117,7 @@ export class SampleAgenda {
 
   /** As clientes de sempre aparecem mais, e ninguém volta antes de alguns dias. */
   #drawClient(date: LocalDate): Client {
-    const rested = this.#records.clients.filter(({ id }) => {
-      const last = this.#lastVisit.get(id);
-      return last === undefined || daysBetween(last, date) >= DAYS_BETWEEN_VISITS;
-    });
+    const rested = this.#clients.filter(({ id }) => (this.#restedOn.get(id) ?? date) <= date);
     return this.#draw.pickWeighted(rested, (client) =>
       this.#regulars.has(client) ? REGULAR_CLIENT_WEIGHT : 1,
     );
@@ -128,7 +125,7 @@ export class SampleAgenda {
 
   #add(order: Order, professional: Professional, date: LocalDate, startsAt: MinuteOfDay): void {
     const draw = this.#draw;
-    this.#lastVisit.set(order.client.id, date);
+    this.#restedOn.set(order.client.id, addDays(date, DAYS_BETWEEN_VISITS));
     this.#appointments.push({
       id: `exemplo-a${this.#appointments.length + 1}`,
       code: createBookingCode(draw.next),
