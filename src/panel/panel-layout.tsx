@@ -57,6 +57,7 @@ export function PanelLayout({ children }: { children: ReactNode }) {
         ))}
         <div className={styles.sideEnd}>
           <RestartDemo />
+          <SignOut />
         </div>
       </nav>
       <main className={styles.main}>{children}</main>
@@ -82,6 +83,7 @@ export function PanelLayout({ children }: { children: ReactNode }) {
             </Link>
           ))}
           <RestartDemo />
+          <SignOut />
         </div>
       </Dialog>
     </div>
@@ -114,6 +116,21 @@ function usePendingCounts(): Readonly<Record<string, number>> {
     '/painel/lembretes': toRemind.length,
     '/painel/encaixes': openings.filter(({ matches }) => matches.length > 0).length,
   };
+}
+
+/** Sair não faz sentido na demonstração, onde não existe login. */
+function SignOut() {
+  const { demo, session } = useSalon();
+  if (demo) return null;
+  return (
+    <button
+      type="button"
+      className={styles.restart}
+      onClick={() => void session.signOut().then(() => window.location.reload())}
+    >
+      Sair do painel
+    </button>
+  );
 }
 
 function RestartDemo() {

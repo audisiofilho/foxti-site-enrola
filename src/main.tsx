@@ -12,8 +12,10 @@ import { openSalon } from './salon/open-salon';
 const root = document.getElementById('root');
 if (!root) throw new Error('A página não tem o elemento #root.');
 
+const salon = await openSalon();
+
 createRoot(root).render(
   <StrictMode>
-    <App salon={openSalon()} />
+    <App salon={salon} />
   </StrictMode>,
 );

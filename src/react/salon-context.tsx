@@ -25,13 +25,19 @@ interface SalonProviderProps {
 /** Entrega o salão e o catálogo sempre atualizado para as telas. */
 export function SalonProvider({ salon, children }: SalonProviderProps) {
   const [catalog, setCatalog] = useState(salon.initialCatalog);
+  const [hasFailed, setHasFailed] = useState(false);
 
   useEffect(() => {
-    const refresh = () => void salon.loadCatalog().then(setCatalog);
+    const refresh = () => {
+      salon.loadCatalog().then(setCatalog, () => setHasFailed(true));
+    };
     refresh();
     return salon.subscribe(refresh);
   }, [salon]);
 
+  if (!catalog && hasFailed) {
+    return <p>Não deu para abrir o salão. Confira a internet e abra a página de novo.</p>;
+  }
   return (
     <SalonContext value={salon}>
       <CatalogContext value={catalog}>{children}</CatalogContext>
@@ -45,13 +51,13 @@ export function useSalon(): Salon {
   return salon;
 }
 
-/** Null só enquanto o salão de verdade ainda não respondeu. */
-export function useCatalogIfReady(): Catalog | null {
-  return use(CatalogContext);
+/** Segura as telas até o catálogo chegar. Na demonstração, ele já está aqui. */
+export function CatalogGate({ children }: { children: ReactNode }) {
+  return use(CatalogContext) && children;
 }
 
 export function useCatalog(): Catalog {
-  const catalog = useCatalogIfReady();
+  const catalog = use(CatalogContext);
   if (!catalog) throw new Error('Esta tela precisa esperar o catálogo carregar.');
   return catalog;
 }

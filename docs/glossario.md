@@ -27,3 +27,4 @@ Os textos da tela falam português. O código fala inglês. Cada termo do negóc
 | Ficha                        | `Client`, `ClientSummary`   | Contato, cabelo, recado do salão, visitas e faltas                 |
 | Ocupação                     | `Workload`                  | Tempo marcado dividido pela jornada disponível                     |
 | Previsto                     | `Revenue`                   | O que já entrou e o que ainda está marcado                         |
+| Conta da equipe              | `staff`                     | Quem entra no painel quando o banco está ligado                    |

@@ -2,7 +2,7 @@
 
 import { Suspense, lazy } from 'react';
 import { Route, Router, Switch } from 'wouter';
-import { SalonProvider } from './react/salon-context';
+import { CatalogGate, SalonProvider } from './react/salon-context';
 import { usePageChange } from './react/use-page-change';
 import type { Salon } from './salon/salon';
 import { BookedPage } from './site/appointment/booked-page';
@@ -21,19 +21,21 @@ export function App({ salon }: { salon: Salon }) {
     <Router base={BASE_PATH}>
       <SalonProvider salon={salon}>
         <PageChange />
-        <Switch>
-          <Route path="/" component={HomePage} />
-          <Route path="/marcar" component={BookingPage} />
-          <Route path="/marcado" component={BookedPage} />
-          <Route path="/meu-horario" component={OwnAppointmentPage} />
-          <Route path="/lista-de-espera" component={WaitlistPage} />
-          <Route path="/painel/*?">
-            <Suspense>
-              <PanelApp />
-            </Suspense>
-          </Route>
-          <Route component={NotFoundPage} />
-        </Switch>
+        <CatalogGate>
+          <Switch>
+            <Route path="/" component={HomePage} />
+            <Route path="/marcar" component={BookingPage} />
+            <Route path="/marcado" component={BookedPage} />
+            <Route path="/meu-horario" component={OwnAppointmentPage} />
+            <Route path="/lista-de-espera" component={WaitlistPage} />
+            <Route path="/painel/*?">
+              <Suspense>
+                <PanelApp />
+              </Suspense>
+            </Route>
+            <Route component={NotFoundPage} />
+          </Switch>
+        </CatalogGate>
       </SalonProvider>
     </Router>
   );

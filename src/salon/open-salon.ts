@@ -8,11 +8,24 @@ import type { Salon } from './salon';
 
 const DEMO_STORAGE_KEY = 'enrola:demonstracao';
 
-/** Abre o salão que as telas vão usar. */
-export function openSalon(): Salon {
+const readRealClock = () => momentAt(new Date());
+
+/** Abre o salão que as telas vão usar: o de verdade, se houver banco ligado, ou a demonstração. */
+export async function openSalon(): Promise<Salon> {
+  const { VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: anonKey } = import.meta.env;
+  if (!url || !anonKey) return openDemo();
+
+  const [{ connectSupabase }, { createLiveSalon }] = await Promise.all([
+    import('./live/supabase-database'),
+    import('./live/live-salon'),
+  ]);
+  return createLiveSalon(connectSupabase(url, anonKey), readRealClock);
+}
+
+function openDemo(): Salon {
   return createDemoSalon({
     store: openStore<DemoState>(DEMO_STORAGE_KEY),
-    readRealClock: () => momentAt(new Date()),
+    readRealClock,
     createId: () => crypto.randomUUID(),
     random: () => Math.random(),
   });

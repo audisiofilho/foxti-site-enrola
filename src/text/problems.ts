@@ -16,6 +16,8 @@ const VIOLATION_MESSAGES: Readonly<Record<RuleViolation, string>> = {
   'transition-not-allowed':
     'O atendimento mudou de situação em outra tela. Confira e tente de novo.',
   'block-over-appointment': 'Já tem cliente marcada nesse período. Remarque antes de bloquear.',
+  'sign-in-refused':
+    'E-mail ou senha não conferem, ou essa conta ainda não está na equipe do salão.',
   'waitlist-incomplete': 'Escolha pelo menos um serviço, um dia e um período.',
 };
 
